@@ -4,10 +4,10 @@ const DefaultSchema = z.any();
 
 // ─── Models ───────────────────────────────────────────────────────────────────
 const MODEL_PARSE    = "google/gemini-2.5-flash-lite";       // resume parsing — gemini light (fast)
-const MODEL_CHAT     = "meta/muse-spark-1.2-contributor";    // chat / build / customize — Muse contrib
-const MODEL_ANALYSIS = "meta/muse-spark-1.2-contributor";    // ATS, JD, suggestions — Muse contrib
-const MODEL_FAST     = "meta/muse-spark-1.2-contributor";    // cover letters — Muse contrib
-const MODEL_FALLBACK = "xiaomi/mimo-v2.5";                   // fast, reliable fallback (no mandatory reasoning)
+const MODEL_CHAT     = "meta/muse-spark-1.3-contributor";    // chat / build / customize — Muse contrib
+const MODEL_ANALYSIS = "meta/muse-spark-1.3-contributor";    // ATS, JD, suggestions — Muse contrib
+const MODEL_FAST     = "meta/muse-spark-1.3-contributor";    // cover letters — Muse contrib
+const MODEL_FALLBACK = "meta/muse-spark-1.2-contributor";    // other Muse contrib SKU — same price, no dead ids
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
