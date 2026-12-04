@@ -177,7 +177,7 @@ export default function AboutPage() {
             rawcv is a web application — no download or installation required. It runs entirely in your browser and connects to AI models via a secure server-side proxy. Your resume content is never stored permanently; it lives in your browser session only.
           </p>
           <p className="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
-            Under the hood, rawcv uses large language models (LLMs) accessed via OpenRouter to power its analysis, suggestion, and enhancement features. The ATS scoring combines rule-based checks with AI analysis to give you a comprehensive, actionable score.
+            Under the hood, rawcv uses large language models (LLMs) accessed via OpenCode Zen to power its analysis, suggestion, and enhancement features. The ATS scoring combines rule-based checks with AI analysis to give you a comprehensive, actionable score.
           </p>
           <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
             PDF generation happens server-side using mupdf, producing clean, ATS-safe documents that render correctly in every applicant tracking system.
