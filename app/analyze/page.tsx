@@ -246,7 +246,7 @@ export default function AnalyzePage() {
               {state.relevanceResult && (
                 <div className="flex gap-2">
                   <button type="button" onClick={runRelevance} className="flex-1 px-4 py-2.5 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-[13.5px] text-slate-700 font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">Re-run</button>
-                  <Link href="/tailor" className="flex-1 text-center px-4 py-2.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-[13.5px] font-semibold transition-colors">Tailor resume →</Link>
+                  <Link href="/tailor" className="flex-1 text-center px-4 py-2.5 rounded-full bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 dark:text-slate-900 text-white text-[13.5px] font-semibold transition-colors">Tailor resume →</Link>
                 </div>
               )}
             </div>
@@ -261,7 +261,7 @@ export default function AnalyzePage() {
                   <h2 className="text-[15px] font-semibold text-slate-900 dark:text-white">Suggestions</h2>
                 </div>
                 {!state.suggestions.length && !suggestionsLoading && (
-                  <button type="button" onClick={runSuggestions} className="w-full px-5 py-3 rounded-full bg-slate-900 hover:bg-slate-800 text-white font-semibold text-[14px] transition-colors focus:outline-none focus:ring-2 focus:ring-slate-900">
+                  <button type="button" onClick={runSuggestions} className="w-full px-5 py-3 rounded-full bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 dark:text-slate-900 text-white font-semibold text-[14px] transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-white">
                     Get AI Suggestions
                   </button>
                 )}
