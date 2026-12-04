@@ -60,6 +60,13 @@ export default function AnalyzePage() {
             <h2 className="text-[18px] font-bold text-slate-900 dark:text-white">Upload your resume to get started</h2>
             <p className="text-[13.5px] text-slate-500 dark:text-slate-300 mt-1.5 mb-6">PDF, DOCX, or TXT · max 5 MB</p>
             <ResumeUploader />
+            <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">
+              No resume file yet?{" "}
+              <Link href="/build" className="font-semibold text-blue-600 hover:underline">
+                Build one from scratch
+              </Link>{" "}
+              — it takes four steps and saves in this browser.
+            </p>
             <div className="mt-6 flex items-center gap-3 justify-center">
               <span className="h-px w-10 bg-slate-200" />
               <Link href="/chat" className="text-[13.5px] text-blue-600 font-medium hover:underline">

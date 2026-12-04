@@ -39,6 +39,13 @@ export default function TailorPage() {
             </p>
             
             <ResumeUploader />
+            <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">
+              No resume file yet?{" "}
+              <Link href="/build" className="font-semibold text-blue-600 hover:underline">
+                Build one from scratch
+              </Link>{" "}
+              — it takes four steps and saves in this browser.
+            </p>
           </div>
         </div>
       </main>

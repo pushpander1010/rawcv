@@ -16,6 +16,7 @@ import TypographyControls from "@/components/TypographyControls";
 import FreeDownloadButton from "@/components/FreeDownloadButton";
 import FreeATSChecker from "@/components/FreeATSChecker";
 import JobMatchPanel from "@/components/JobMatchPanel";
+import ResumeUploader from "@/components/ResumeUploader";
 
 type Panel = "design" | "download" | null;
 type DesignTab = "templates" | "type";
@@ -87,6 +88,32 @@ export default function FreeBuildClient() {
           <h2 className="text-[15px] font-semibold text-slate-900 dark:text-white">Edit your resume</h2>
           <span className="text-[11.5px] text-slate-400 dark:text-slate-500">Saved in this browser</span>
         </div>
+
+        {/* Two ways in: import an existing file, or keep typing below */}
+        <details className="mb-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden group">
+          <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-3">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-50 dark:bg-blue-950/40 text-blue-600 shrink-0">
+              <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12 16V4m0 0L7 9m5-5l5 5M4 20h16" />
+              </svg>
+            </span>
+            <span className="text-[13px] font-semibold text-slate-900 dark:text-white">
+              Already have a resume? Import it
+            </span>
+            <span className="text-[11.5px] text-slate-400 dark:text-slate-500 hidden sm:inline">
+              fills this form for you
+            </span>
+            <svg className="ml-auto h-4 w-4 shrink-0 text-slate-400 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </summary>
+          <div className="border-t border-slate-100 dark:border-slate-800 p-4">
+            <ResumeUploader redirectTo={null} />
+            <p className="mt-3 text-[11.5px] text-slate-500 dark:text-slate-400">
+              Or skip the upload and type straight into the fields below — both paths end in the same editor.
+            </p>
+          </div>
+        </details>
         <FreeResumeForm onResumeChange={handleResumeChange} initialResume={resume || undefined} />
       </div>
 

@@ -14,9 +14,12 @@ const ALLOWED_MIME = [
   "text/plain",
 ];
 
-interface ResumeUploaderProps {}
+interface ResumeUploaderProps {
+  /** Where to send the user after a successful parse. `null` keeps them on the current page. */
+  redirectTo?: string | null;
+}
 
-export default function ResumeUploader(_props: ResumeUploaderProps) {
+export default function ResumeUploader({ redirectTo = "/analyze" }: ResumeUploaderProps) {
   const router = useRouter();
   const { state, setState, pushUndo } = useResume();
   const { showToast } = useToast();
@@ -86,14 +89,14 @@ export default function ResumeUploader(_props: ResumeUploaderProps) {
           tailoredResume: null,
         }));
 
-        router.push("/analyze");
+        if (redirectTo) router.push(redirectTo);
       } catch {
         showToast("Something went wrong. Please try again.", "error");
       } finally {
         setLoading(false);
       }
     },
-    [setState, pushUndo, router, showToast]
+    [setState, pushUndo, router, showToast, redirectTo]
   );
 
   const onDragOver = (e: React.DragEvent) => {

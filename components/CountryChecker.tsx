@@ -63,24 +63,60 @@ export default function CountryChecker({ country }: CountryCheckerProps) {
     });
   }
 
-  // ── Empty state ─────────────────────────────────────────────────────────────
+  // ── Empty state: make the two ways in obvious ───────────────────────────────
   if (!parsed) {
     return (
       <section className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 sm:p-8">
-        <div className="flex flex-col sm:flex-row sm:items-center gap-6">
-          <div className="flex-1">
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-1">
-              Check your resume against {COUNTRY_LABELS[country]}&apos;s rules
-            </h2>
-            <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Upload once — we score your file against the {COUNTRY_LABELS[country]} checklist (photo, length, dates,
-              extras) and fix what we can in one click. No signup.
+        <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-1">
+          Check your resume against {COUNTRY_LABELS[country]}&apos;s rules
+        </h2>
+        <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+          Score your file against the {COUNTRY_LABELS[country]} checklist (photo, length, dates, extras) and fix what we
+          can in one click. No signup.
+        </p>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          {/* Path 1 — upload */}
+          <div className="rounded-xl border border-slate-200 dark:border-slate-700 p-5">
+            <div className="flex items-center gap-2 mb-1">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-50 dark:bg-blue-950/40 text-blue-600">
+                <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M12 16V4m0 0L7 9m5-5l5 5M4 20h16" />
+                </svg>
+              </span>
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white">Upload an existing resume</h3>
+            </div>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
+              PDF, DOCX or TXT — we read it and score it instantly. Recommended.
             </p>
+            <ResumeUploader redirectTo={null} />
           </div>
-          <div className="sm:w-64 shrink-0">
-            <ResumeUploader />
+
+          {/* Path 2 — from scratch */}
+          <div className="rounded-xl border border-slate-200 dark:border-slate-700 p-5 flex flex-col">
+            <div className="flex items-center gap-2 mb-1">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+              </span>
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white">Or start from scratch</h3>
+            </div>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
+              No file handy? Build it in four steps — your draft saves in this browser, then come back to check it.
+            </p>
+            <Link
+              href="/build"
+              className="mt-auto inline-flex items-center justify-center px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+            >
+              Open the builder →
+            </Link>
           </div>
         </div>
+
+        <p className="text-xs text-slate-500 dark:text-slate-400 mt-4">
+          Either way you keep everything else on this page — the checklist updates the moment your resume loads.
+        </p>
       </section>
     );
   }
