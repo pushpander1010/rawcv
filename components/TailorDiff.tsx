@@ -52,6 +52,11 @@ function ChangeCard({ change, onAccept, onReject, onEdit }: ChangeCardProps) {
       <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-slate-100 dark:border-slate-800">
         <div className="flex items-center gap-2">
           <SectionBadge section={change.section} />
+          {change.isAddition && (
+            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500 text-white tracking-wide">
+              NEW
+            </span>
+          )}
           <span className="text-xs text-slate-400 dark:text-slate-500 font-mono truncate max-w-[200px]">
             {change.field}
           </span>
@@ -102,9 +107,15 @@ function ChangeCard({ change, onAccept, onReject, onEdit }: ChangeCardProps) {
           <p className="text-xs font-medium text-slate-400 dark:text-slate-500 uppercase tracking-wide mb-1">
             Original
           </p>
-          <p className="text-sm text-slate-600 dark:text-slate-300 bg-red-50 dark:bg-red-950/30 border border-red-100 rounded-lg px-3 py-2 leading-relaxed">
-            {change.original}
-          </p>
+          {change.original?.trim() ? (
+            <p className="text-sm text-slate-600 dark:text-slate-300 bg-red-50 dark:bg-red-950/30 border border-red-100 rounded-lg px-3 py-2 leading-relaxed">
+              {change.original}
+            </p>
+          ) : (
+            <p className="text-sm text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-lg px-3 py-2 leading-relaxed">
+              Not in your resume yet — only accept this if it is true for you.
+            </p>
+          )}
         </div>
 
         <div>
@@ -140,6 +151,11 @@ function ChangeCard({ change, onAccept, onReject, onEdit }: ChangeCardProps) {
           ) : (
             <p className="text-sm text-slate-700 dark:text-slate-200 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-100 rounded-lg px-3 py-2 leading-relaxed">
               {change.tailored}
+            </p>
+          )}
+          {change.reason && (
+            <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+              {change.reason}
             </p>
           )}
         </div>
@@ -194,8 +210,11 @@ export default function TailorDiff({ changes, loading = false }: TailorDiffProps
         } else if (bulletMatch) {
           const ei = parseInt(bulletMatch[1], 10);
           const bi = parseInt(bulletMatch[2], 10);
-          if (parsed.experience[ei]?.bullets[bi] !== undefined)
+          if (!parsed.experience[ei]) { /* skip */ }
+          else if (parsed.experience[ei].bullets[bi] !== undefined)
             parsed.experience[ei].bullets[bi] = change.tailored;
+          else if (bi === parsed.experience[ei].bullets.length)
+            parsed.experience[ei].bullets.push(change.tailored); // NEW bullet appended
         }
 
       } else if (change.section === "skills" && f === "skills") {

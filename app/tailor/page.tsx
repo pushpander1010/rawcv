@@ -16,6 +16,7 @@ export default function TailorPage() {
   const [jdInput, setJdInput] = useState(state.jd ?? "");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [expand, setExpand] = useState(false);
 
   if (!state.parsed) {
     return (
@@ -56,7 +57,7 @@ export default function TailorPage() {
         method: "POST",
         signal: ctrl.signal,
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ parsed: state.parsed, jd: jdInput }),
+        body: JSON.stringify({ parsed: state.parsed, jd: jdInput, expand }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.message ?? "Tailoring failed");
@@ -109,6 +110,20 @@ export default function TailorPage() {
               className="w-full rounded-xl border border-slate-200 dark:border-slate-700/60 bg-white dark:bg-slate-900/50 px-4 py-3 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-400 resize-none transition-all"
               aria-label="Job description input"
             />
+            <label className="mt-4 flex items-start gap-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/40 px-4 py-3 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={expand}
+                onChange={(e) => setExpand(e.target.checked)}
+                className="mt-0.5 h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-2 focus:ring-blue-500"
+              />
+              <span className="text-sm text-slate-700 dark:text-slate-200">
+                <span className="font-semibold">Add missing details</span>
+                <span className="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  Proposes skills and bullets the job asks for that your resume doesn&apos;t show. Everything new is marked NEW — accept only what is true for you.
+                </span>
+              </span>
+            </label>
             <button
               type="button"
               onClick={runTailor}

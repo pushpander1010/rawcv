@@ -339,6 +339,10 @@ export interface TailorChange {
   original: string;
   tailored: string;
   accepted: boolean;
+  /** True when this change adds content that was not in the original resume. */
+  isAddition?: boolean;
+  /** Why the change was made (shown on additions). */
+  reason?: string;
 }
 
 export interface TailoredResume {
