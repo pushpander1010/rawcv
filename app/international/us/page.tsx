@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Script from "next/script";
 import Breadcrumb from "@/components/Breadcrumb";
+import CountryChecker from "@/components/CountryChecker";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -95,6 +96,7 @@ export default function USFormatPage() {
       </section>
 
       <div className="max-w-4xl mx-auto px-6 pb-20 -mt-4 space-y-12">
+        <CountryChecker country="us" />
         {/* Key Stats */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           {[
