@@ -10,10 +10,10 @@ const API_SESSION = process.env.OPENCODE_SESSION_ID ?? "rawcv-prod";
 
 // ─── Models ───────────────────────────────────────────────────────────────────
 const MODEL_PARSE    = "deepseek-v4.1-flash";   // resume parsing — 1M ctx, cheap, strong JSON
-const MODEL_CHAT     = "gpt-6-luna";            // chat / build / customize
-const MODEL_ANALYSIS = "gpt-6-luna";            // ATS, JD, suggestions
-const MODEL_FAST     = "gpt-6-luna";            // cover letters, field rewrites
-const MODEL_FALLBACK = "deepseek-v4.1-flash";   // cheap safety net
+const MODEL_CHAT     = "claude-haiku-5-5";      // chat / build / customize
+const MODEL_ANALYSIS = "claude-haiku-5-5";      // ATS, JD, suggestions
+const MODEL_FAST     = "claude-haiku-5-5";      // cover letters, field rewrites
+const MODEL_FALLBACK = "gpt-6-luna";            // safety net (deepseek-pro fabricates, avoid)
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
