@@ -9,11 +9,12 @@ const API_BASE    = process.env.OPENCODE_BASE_URL ?? "https://opencode.ai/zen/go
 const API_SESSION = process.env.OPENCODE_SESSION_ID ?? "rawcv-prod";
 
 // ─── Models ───────────────────────────────────────────────────────────────────
-const MODEL_PARSE    = "deepseek-v4.1-flash";   // resume parsing — 1M ctx, cheap, strong JSON
+const MODEL_PARSE    = "gpt-6-luna";            // resume parsing — fastest accurate JSON on long resumes
 const MODEL_CHAT     = "claude-haiku-5-5";      // chat / build / customize
-const MODEL_ANALYSIS = "claude-haiku-5-5";      // ATS, JD, suggestions
-const MODEL_FAST     = "claude-haiku-5-5";      // cover letters, field rewrites
-const MODEL_FALLBACK = "gpt-6-luna";            // safety net (deepseek-pro fabricates, avoid)
+const MODEL_ANALYSIS = "gpt-6-luna";            // ATS, JD, suggestions — no truncation on long prompts
+const MODEL_FAST     = "gpt-6-luna";            // cover letters, field rewrites
+const MODEL_COACH    = "glm-5.3-flash";         // suggestions / enhancements — no reasoning burn, 2x faster
+const MODEL_FALLBACK = "gpt-6-luna";           // safety net (deepseek-pro fabricates, avoid)
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -87,7 +88,7 @@ async function callAI<T>(
       const isDeepseek = m.startsWith("deepseek-");
       const body: Record<string, unknown> = {
         model: m,
-        max_tokens: options?.maxTokens ?? 2500,
+        max_tokens: options?.maxTokens ?? 4000,
         temperature: options?.temperature ?? 0.1,
         ...(isDeepseek ? { reasoning: { effort: "low" } } : {}),
         messages: [
@@ -124,7 +125,7 @@ async function callAI<T>(
   };
 
   try {
-    return await withRetry(() => callOnce(model), 2);
+    return await withRetry(() => callOnce(model), 1);
   } catch (primaryErr) {
     if (options?.fallbackModel && options.fallbackModel !== model) {
       console.warn(
@@ -164,6 +165,15 @@ export async function completeAnalysis<T = any>(
   options?: { maxTokens?: number; schema?: z.ZodSchema<T> }
 ): Promise<T> {
   return callAI(MODEL_ANALYSIS, prompt, systemPrompt, { ...options, fallbackModel: MODEL_FALLBACK });
+}
+
+/** Coach-style review (suggestions, enhancements) — glm flash, luna fallback */
+export async function completeCoach<T = any>(
+  prompt: string,
+  systemPrompt: string,
+  options?: { maxTokens?: number; schema?: z.ZodSchema<T> }
+): Promise<T> {
+  return callAI(MODEL_COACH, prompt, systemPrompt, { ...options, fallbackModel: MODEL_FALLBACK });
 }
 
 /** Fast generation (cover letters, etc.) — gpt-6-luna with deepseek fallback */

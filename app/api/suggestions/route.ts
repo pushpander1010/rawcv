@@ -3,7 +3,7 @@ export const maxDuration = 120;
 
 import { NextRequest, NextResponse } from "next/server";
 import type { ParsedResume, Suggestion } from "@/types";
-import { completeAnalysis as complete } from "@/lib/ai-providers";
+import { completeCoach as complete } from "@/lib/ai-providers";
 import { randomUUID } from "crypto";
 import { requireAuth } from "@/lib/api-guard";
 import { filterUnsafeSuggestions } from "@/lib/ai-safety";
@@ -23,6 +23,8 @@ BIG-TECH REVIEW PRIORITIES:
 5. Skills: hard skills evidenced by the resume; flag unproven keyword lists rather than adding more.
 6. Student signal: GPA, relevant coursework, projects with links, awards/leadership.
 7. One-page density: cut low-value bullets and filler.
+
+Propose between 6 and 10 suggestions — cover the summary, the weakest experience bullets, and skills. Quality over quantity, but never fewer than 6 if the resume has real weaknesses.
 
 Return JSON in this exact shape:
 {

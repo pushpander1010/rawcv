@@ -3,7 +3,7 @@ export const maxDuration = 120;
 
 import { NextRequest, NextResponse } from "next/server";
 import type { ParsedResume, Suggestion } from "@/types";
-import { completeAnalysis as complete } from "@/lib/ai-providers";
+import { completeCoach as complete } from "@/lib/ai-providers";
 import { randomUUID } from "crypto";
 import { requireAuth } from "@/lib/api-guard";
 import { filterUnsafeSuggestions } from "@/lib/ai-safety";
@@ -26,6 +26,8 @@ WRITING RULES (big-tech screen):
 - Remove filler: responsible for, helped with, worked on, various, several, utilized, in order to.
 - Summary: 2–3 sentences, role + years + domain + strongest real result. No adjectives without evidence.
 - Skills: keep only skills supported by the input/context; do not pad with generic soft skills.
+
+Propose between 6 and 10 suggestions — cover the summary, the weakest experience bullets, and skills. Quality over quantity, but never fewer than 6 if the resume has real weaknesses.
 
 Return JSON in this exact shape:
 {
