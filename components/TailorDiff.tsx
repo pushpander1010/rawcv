@@ -197,11 +197,12 @@ export default function TailorDiff({ changes, loading = false }: TailorDiffProps
       if (!prev.parsed || !prev.tailoredResume) return prev;
       const parsed = JSON.parse(JSON.stringify(prev.parsed));
       const f = change.field;
+      const section = (change.section ?? "").toLowerCase();
 
-      if (change.section === "summary" && f === "summary") {
+      if (section === "summary" && f === "summary") {
         parsed.summary = change.tailored;
 
-      } else if (change.section === "experience") {
+      } else if (section === "experience") {
         const titleMatch = f.match(/^experience\[(\d+)\]\.title$/);
         const bulletMatch = f.match(/^experience\[(\d+)\]\.bullets\[(\d+)\]$/);
         if (titleMatch) {
@@ -217,10 +218,10 @@ export default function TailorDiff({ changes, loading = false }: TailorDiffProps
             parsed.experience[ei].bullets.push(change.tailored); // NEW bullet appended
         }
 
-      } else if (change.section === "skills" && f === "skills") {
+      } else if (section === "skills" && f === "skills") {
         try { parsed.skills = JSON.parse(change.tailored); } catch { /* skip */ }
 
-      } else if (change.section === "projects") {
+      } else if (section === "projects") {
         const nameMatch = f.match(/^projects\[(\d+)\]\.name$/);
         const descMatch = f.match(/^projects\[(\d+)\]\.description$/);
         const techMatch = f.match(/^projects\[(\d+)\]\.technologies$/);
@@ -237,7 +238,7 @@ export default function TailorDiff({ changes, loading = false }: TailorDiffProps
           } catch { /* skip */ }
         }
 
-      } else if (change.section === "certifications" && f === "certifications") {
+      } else if (section === "certifications" && f === "certifications") {
         try { parsed.certifications = JSON.parse(change.tailored); } catch { /* skip */ }
       }
 

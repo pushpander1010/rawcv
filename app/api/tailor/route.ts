@@ -130,6 +130,7 @@ export async function POST(req: NextRequest) {
       if (!c.tailored?.trim()) return false;
       const isNew = expand && c.is_addition === true;
       if (!isNew && (!c.original?.trim() || c.original === c.tailored)) return false;
+      c.section = (c.section ?? "experience").toLowerCase();
       if (c.section === "experience" && /\.title$/.test(c.field)) return false;
       // Additions may introduce new skills/claims, but never a fabricated figure.
       const isArrayField = c.field === "skills" || c.field.endsWith(".technologies") || c.field === "certifications";
@@ -137,7 +138,7 @@ export async function POST(req: NextRequest) {
     });
     const changes: TailorChange[] = safeChanges.map((c) => ({
       id: randomUUID(),
-      section: c.section ?? "experience",
+      section: (c.section ?? "experience").toLowerCase(),
       field: c.field ?? "",
       original: c.original ?? "",
       tailored: c.tailored ?? "",
