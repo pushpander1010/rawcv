@@ -9,12 +9,16 @@ const API_BASE    = process.env.OPENCODE_BASE_URL ?? "https://opencode.ai/zen/go
 const API_SESSION = process.env.OPENCODE_SESSION_ID ?? "rawcv-prod";
 
 // ─── Models ───────────────────────────────────────────────────────────────────
-const MODEL_PARSE    = "deepseek-v4.1-flash";   // resume parsing — reasoning 81.6, strict JSON on long resumes
+// Measured on the real parse prompt (468-word dense resume, median of 2):
+//   gpt-6-luna 8.5s $0.0017 | haiku 5.5 8.5s $0.0029 | deepseek-flash 10.1s $0.0022
+//   glm-5.3-flash 11.9s | minimax-m3.1-flash 13.9s | qwen3.8-flash 49s | step-5 unstable
+// All of them extracted the same 14 bullets / 24 skills, so speed + cost decide.
+const MODEL_PARSE    = "gpt-6-luna";            // resume parsing — fastest valid JSON, fewest tokens
 const MODEL_CHAT     = "claude-haiku-5-5";      // chat / build / customize
-const MODEL_ANALYSIS = "deepseek-v4.1-flash";   // ATS, JD, suggestions — reasoning 81.6 vs luna 56.8
-const MODEL_FAST     = "deepseek-v4.1-flash";   // cover letters, field rewrites
+const MODEL_ANALYSIS = "claude-haiku-5-5";      // ATS/JD — 6.8s vs deepseek 23.8s, keeps the high-impact issues
+const MODEL_FAST     = "gpt-6-luna";            // cover letters, field rewrites
 const MODEL_COACH    = "glm-5.3-flash";         // suggestions / enhancements — no reasoning burn, 2x faster
-const MODEL_FALLBACK = "gpt-6-luna";            // safety net — must differ from the primary (deepseek)
+const MODEL_DEEP     = "deepseek-v4.1-flash";   // fallback for luna paths (deeper, slower reasoning)
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -143,13 +147,13 @@ async function callAI<T>(
 
 // ─── Public API ───────────────────────────────────────────────────────────────
 
-/** Resume parsing — deepseek-v4.1-flash */
+/** Resume parsing — gpt-6-luna, deepseek fallback */
 export async function complete<T = any>(
   prompt: string,
   systemPrompt: string,
   options?: { maxTokens?: number; schema?: z.ZodSchema<T> }
 ): Promise<T> {
-  return callAI(MODEL_PARSE, prompt, systemPrompt, options);
+  return callAI(MODEL_PARSE, prompt, systemPrompt, { ...options, fallbackModel: MODEL_DEEP });
 }
 
 /** Chat (build / customize) — claude-haiku-5-5 with luna fallback */
@@ -158,16 +162,16 @@ export async function completeChat<T = any>(
   systemPrompt: string,
   options?: { maxTokens?: number; schema?: z.ZodSchema<T> }
 ): Promise<T> {
-  return callAI(MODEL_CHAT, prompt, systemPrompt, { ...options, fallbackModel: MODEL_FALLBACK });
+  return callAI(MODEL_CHAT, prompt, systemPrompt, { ...options, fallbackModel: MODEL_PARSE });
 }
 
-/** ATS, JD relevance, suggestions, enhancements, tailor — deepseek-v4.1-flash with luna fallback */
+/** ATS, JD relevance, suggestions, enhancements, tailor — claude-haiku-5-5 with deepseek fallback */
 export async function completeAnalysis<T = any>(
   prompt: string,
   systemPrompt: string,
   options?: { maxTokens?: number; schema?: z.ZodSchema<T> }
 ): Promise<T> {
-  return callAI(MODEL_ANALYSIS, prompt, systemPrompt, { ...options, fallbackModel: MODEL_FALLBACK });
+  return callAI(MODEL_ANALYSIS, prompt, systemPrompt, { ...options, fallbackModel: MODEL_DEEP });
 }
 
 /** Coach-style review (suggestions, enhancements) — glm flash, luna fallback */
@@ -176,14 +180,14 @@ export async function completeCoach<T = any>(
   systemPrompt: string,
   options?: { maxTokens?: number; schema?: z.ZodSchema<T> }
 ): Promise<T> {
-  return callAI(MODEL_COACH, prompt, systemPrompt, { ...options, fallbackModel: MODEL_FALLBACK });
+  return callAI(MODEL_COACH, prompt, systemPrompt, { ...options, fallbackModel: MODEL_PARSE });
 }
 
-/** Fast generation (cover letters, etc.) — deepseek-v4.1-flash with luna fallback */
+/** Fast generation (cover letters, etc.) — gpt-6-luna with deepseek fallback */
 export async function completeFast<T = any>(
   prompt: string,
   systemPrompt: string,
   options?: { maxTokens?: number; schema?: z.ZodSchema<T> }
 ): Promise<T> {
-  return callAI(MODEL_FAST, prompt, systemPrompt, { ...options, timeoutMs: 30000, fallbackModel: MODEL_FALLBACK });
+  return callAI(MODEL_FAST, prompt, systemPrompt, { ...options, timeoutMs: 30000, fallbackModel: MODEL_DEEP });
 }
