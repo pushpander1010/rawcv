@@ -9,12 +9,12 @@ const API_BASE    = process.env.OPENCODE_BASE_URL ?? "https://opencode.ai/zen/go
 const API_SESSION = process.env.OPENCODE_SESSION_ID ?? "rawcv-prod";
 
 // ─── Models ───────────────────────────────────────────────────────────────────
-const MODEL_PARSE    = "gpt-6-luna";            // resume parsing — fastest accurate JSON on long resumes
+const MODEL_PARSE    = "deepseek-v4.1-flash";   // resume parsing — reasoning 81.6, strict JSON on long resumes
 const MODEL_CHAT     = "claude-haiku-5-5";      // chat / build / customize
-const MODEL_ANALYSIS = "gpt-6-luna";            // ATS, JD, suggestions — no truncation on long prompts
-const MODEL_FAST     = "gpt-6-luna";            // cover letters, field rewrites
+const MODEL_ANALYSIS = "deepseek-v4.1-flash";   // ATS, JD, suggestions — reasoning 81.6 vs luna 56.8
+const MODEL_FAST     = "deepseek-v4.1-flash";   // cover letters, field rewrites
 const MODEL_COACH    = "glm-5.3-flash";         // suggestions / enhancements — no reasoning burn, 2x faster
-const MODEL_FALLBACK = "gpt-6-luna";           // safety net (deepseek-pro fabricates, avoid)
+const MODEL_FALLBACK = "gpt-6-luna";            // safety net — must differ from the primary (deepseek)
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -84,11 +84,14 @@ async function callAI<T>(
     const timeout = setTimeout(() => controller.abort(), timeoutMs);
     try {
       // deepseek is a reasoning model — cap its thinking budget so it doesn't
-      // burn output tokens on plain JSON extraction.
+      // burn output tokens on plain JSON extraction, and add headroom because
+      // reasoning tokens are charged against max_tokens (a tight cap returns
+      // finish_reason=length with empty content).
       const isDeepseek = m.startsWith("deepseek-");
+      const maxTokens = (options?.maxTokens ?? 4000) + (isDeepseek ? 2000 : 0);
       const body: Record<string, unknown> = {
         model: m,
-        max_tokens: options?.maxTokens ?? 4000,
+        max_tokens: maxTokens,
         temperature: options?.temperature ?? 0.1,
         ...(isDeepseek ? { reasoning: { effort: "low" } } : {}),
         messages: [
@@ -140,7 +143,7 @@ async function callAI<T>(
 
 // ─── Public API ───────────────────────────────────────────────────────────────
 
-/** Resume parsing — deepseek flash */
+/** Resume parsing — deepseek-v4.1-flash */
 export async function complete<T = any>(
   prompt: string,
   systemPrompt: string,
@@ -149,7 +152,7 @@ export async function complete<T = any>(
   return callAI(MODEL_PARSE, prompt, systemPrompt, options);
 }
 
-/** Chat (build / customize) — gpt-6-luna with deepseek fallback */
+/** Chat (build / customize) — claude-haiku-5-5 with luna fallback */
 export async function completeChat<T = any>(
   prompt: string,
   systemPrompt: string,
@@ -158,7 +161,7 @@ export async function completeChat<T = any>(
   return callAI(MODEL_CHAT, prompt, systemPrompt, { ...options, fallbackModel: MODEL_FALLBACK });
 }
 
-/** ATS, JD relevance, suggestions, enhancements, tailor — gpt-6-luna with deepseek fallback */
+/** ATS, JD relevance, suggestions, enhancements, tailor — deepseek-v4.1-flash with luna fallback */
 export async function completeAnalysis<T = any>(
   prompt: string,
   systemPrompt: string,
@@ -176,7 +179,7 @@ export async function completeCoach<T = any>(
   return callAI(MODEL_COACH, prompt, systemPrompt, { ...options, fallbackModel: MODEL_FALLBACK });
 }
 
-/** Fast generation (cover letters, etc.) — gpt-6-luna with deepseek fallback */
+/** Fast generation (cover letters, etc.) — deepseek-v4.1-flash with luna fallback */
 export async function completeFast<T = any>(
   prompt: string,
   systemPrompt: string,
