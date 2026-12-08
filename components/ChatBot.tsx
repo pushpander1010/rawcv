@@ -148,7 +148,7 @@ export default function ChatBot({ mode = "build", onComplete, onEnd }: Props) {
     // Build a static fallback that acknowledges existing data
     function buildFallback(r: ParsedResume | null): string {
       if (!r?.contact?.name) {
-        return "Hi! I'm your resume assistant. Let's build your resume step by step. What's your full name?";
+        return "Hi! Paste your current resume and I'll structure it — or send these in one go: name, email, phone, city; latest job (company, title, dates); education; 5-8 skills.";
       }
       const filled: string[] = [];
       if (r.contact.name)       filled.push("your name");
@@ -163,7 +163,6 @@ export default function ChatBot({ mode = "build", onComplete, onEnd }: Props) {
       const missing: string[] = [];
       if (!r.contact.email)     missing.push("email");
       if (!r.contact.phone)     missing.push("phone");
-      if (!r.summary)           missing.push("summary");
       if (!r.experience?.length) missing.push("work experience");
       if (!r.education?.length)  missing.push("education");
       if (!r.skills?.length)     missing.push("skills");
@@ -171,7 +170,7 @@ export default function ChatBot({ mode = "build", onComplete, onEnd }: Props) {
       if (missing.length === 0) {
         return `Welcome back, ${r.contact.name}! Your resume looks complete. What would you like to improve?`;
       }
-      return `Welcome back, ${r.contact.name}! I can see you've already added ${filledStr}. Let's continue — could you tell me your ${missing[0]}?`;
+      return `Welcome back, ${r.contact.name}! You already have ${filledStr}. Still missing: ${missing.join(", ")} — send those in one message, or say "build it" and I'll finish the rest.`;
     }
 
     try {
