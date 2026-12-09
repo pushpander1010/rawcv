@@ -30,6 +30,7 @@ export const THEMES: ThemeMeta[] = [
   { id: "zety", name: "Zety", note: "Slate sidebar", accent: "#93b4d1", paper: "#22303f", ink: "#ffffff" },
   { id: "fotoram", name: "Fotoram", note: "Photo · gradient", accent: "#3a6ea5", paper: "#22303f", ink: "#ffffff" },
   { id: "europass", name: "Europass", note: "EU · languages", accent: "#1c3f66", paper: "#ffffff", ink: "#0f172a" },
+  { id: "germany", name: "Lebenslauf", note: "Germany · tabular", accent: "#1f2937", paper: "#ffffff", ink: "#111827" },
   { id: "canadian", name: "Canadian", note: "Clean · no photo", accent: "#b3202c", paper: "#ffffff", ink: "#111827" },
 ];
 

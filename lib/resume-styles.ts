@@ -355,6 +355,30 @@ export const RESUME_CSS = `
 .rcv--europass .rcv-tag { background: #fff; border-color: #d9e1ec; color: #1c3f66; }
 .rcv--europass .rcv-bullets li::before { background: #1c3f66; opacity: .5; }
 
+/* ═══════════════════════ GERMANY (LEBENSLAUF) ═══════════════════════ */
+/* Tabular German CV: dates in a fixed left rail, sober rules, no colour. */
+.rcv--germany { --accent: #1f2937; --rule: #d6d8dc; --tint: #f7f7f8; }
+.rcv--germany .rcv-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8mm; padding-bottom: 3.5mm; border-bottom: 2px solid #1f2937; }
+.rcv--germany .rcv-head-main { min-width: 0; }
+.rcv--germany .rcv-name { font-size: 2.05em; letter-spacing: .01em; text-transform: uppercase; line-height: 1.1; }
+.rcv--germany .rcv-role { margin-top: 1.2mm; text-transform: none; letter-spacing: .02em; font-size: .95em; color: #4b5563; }
+.rcv--germany .rcv-contact--stack { display: grid; gap: .6mm; text-align: right; font-size: .86em; color: #4b5563; white-space: nowrap; }
+.rcv--germany .rcv-contact--stack .rcv-ci { display: block; }
+.rcv--germany .rcv-section { margin-top: var(--rcv-sec-gap, 4.5mm); }
+.rcv--germany .rcv-h { font-size: .74em; letter-spacing: .16em; text-transform: uppercase; color: #1f2937; padding-bottom: 1.2mm; border-bottom: 1px solid #1f2937; }
+.rcv--germany .rcv-h::after { display: none; }
+.rcv--germany .rcv-with-date { display: grid; grid-template-columns: 31mm 1fr; gap: 5mm; }
+.rcv--germany .rcv-with-date .rcv-date { text-align: left; font-size: .84em; color: #4b5563; padding-top: .2em; white-space: normal; }
+.rcv--germany .rcv-item { margin-top: var(--rcv-item-gap, 3mm); }
+.rcv--germany .rcv-job-title { font-weight: 700; }
+.rcv--germany .rcv-degree, .rcv--germany .rcv-school { font-weight: 700; }
+.rcv--germany .rcv-skill-groups p { font-size: .94em; line-height: 1.5; }
+.rcv--germany .rcv-lang { display: flex; justify-content: space-between; gap: 6mm; border-bottom: 1px dotted #d6d8dc; padding: .8mm 0; break-inside: avoid; }
+.rcv--germany .rcv-item, .rcv--germany .rcv-section { break-inside: avoid; }
+.rcv--germany .rcv-lang span { color: #4b5563; }
+.rcv--germany .rcv-bullets li::before { background: #1f2937; opacity: .45; }
+.rcv--germany .rcv-summary { text-align: justify; }
+
 /* ═══════════════════════ CANADIAN ═══════════════════════ */
 .rcv--canadian { --accent: #b3202c; --rule: #f0d8da; --tint: #fdf3f4; }
 .rcv--canadian .rcv-head { padding-bottom: 4mm; border-bottom: 3px solid #b3202c; }

@@ -320,11 +320,21 @@ function certificationsHtml(items?: string[]): string {
 
 const SKILL_GROUPS: Array<{ label: string; keys: string[] }> = [
   { label: "Languages", keys: ["python", "java", "javascript", "typescript", "c++", "c#", "go", "golang", "rust", "ruby", "php", "swift", "kotlin", "scala", "sql", "bash", "r"] },
+  { label: "AI & ML", keys: ["pytorch", "tensorflow", "scikit-learn", "sklearn", "keras", "xgboost", "hugging face", "transformers", "langchain", "llamaindex", "llm", "nlp", "machine learning", "deep learning", "mlops", "prompt engineering", "agentic", "generative ai", "computer vision", "embeddings", "text classification", "summarisation", "summarization", "ner", "dataiku"] },
   { label: "Frameworks", keys: ["react", "next.js", "nextjs", "vue", "angular", "svelte", "node", "express", "django", "flask", "fastapi", "spring", "rails", "laravel", ".net", "graphql", "redux", "tailwind"] },
   { label: "Cloud & DevOps", keys: ["aws", "gcp", "azure", "docker", "kubernetes", "terraform", "jenkins", "ci/cd", "github actions", "linux", "cloud", "lambda", "ec2", "s3"] },
-  { label: "Data", keys: ["postgres", "postgresql", "mysql", "mongodb", "redis", "dynamodb", "snowflake", "bigquery", "kafka", "spark", "hadoop", "elasticsearch", "database", "sql"] },
+  { label: "Data", keys: ["postgres", "postgresql", "mysql", "mongodb", "redis", "dynamodb", "snowflake", "bigquery", "kafka", "spark", "pyspark", "hadoop", "elasticsearch", "database", "sql"] },
   { label: "Tools", keys: ["git", "github", "figma", "jira", "storybook", "webpack", "vite", "jest", "cypress", "postman", "datadog", "grafana"] },
 ];
+
+/** Word-boundary match so "sql" hits "SQL" but not "PostgreSQL", and "aws"
+ *  still catches "AWS (S3, Athena)". */
+function skillMatches(lower: string, key: string): boolean {
+  if (lower === key) return true;
+  if (key.length < 3) return false;
+  const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(^|[^a-z0-9+#.])${escaped}([^a-z0-9+#.]|$)`, "i").test(lower);
+}
 
 /** Group flat skills into the category lines used by engineering resumes. */
 function groupedSkillsHtml(skills: string[]): string {
@@ -334,7 +344,7 @@ function groupedSkillsHtml(skills: string[]): string {
     for (const skill of skills) {
       if (used.has(skill)) continue;
       const lower = skill.toLowerCase();
-      if (group.keys.some((k) => lower === k || (k.length > 3 && lower.includes(k)))) {
+      if (group.keys.some((k) => skillMatches(lower, k))) {
         if (!groups.has(group.label)) groups.set(group.label, []);
         groups.get(group.label)!.push(skill);
         used.add(skill);
@@ -665,6 +675,41 @@ function renderEuropass(r: ParsedResume): string {
   </div>`;
 }
 
+function renderGermany(r: ParsedResume): string {
+  const order = normalizeSectionOrder(r.sectionOrder);
+  const labels: Labels = {
+    summary: "Profil · Profile",
+    experience: "Berufserfahrung · Professional Experience",
+    education: "Ausbildung · Education",
+    skills: "Kenntnisse · Technical Skills",
+    projects: "Projekte · Projects",
+    certifications: "Zertifikate · Certifications",
+    awards: "Auszeichnungen · Awards",
+  };
+  const contactStack = [
+    contactLink("email", r.contact.email),
+    contactLink("phone", r.contact.phone),
+    contactLink("location", r.contact.location),
+    contactLink("linkedin", r.contact.linkedin),
+    contactLink("github", r.contact.github),
+    contactLink("website", r.contact.website),
+  ]
+    .filter(Boolean)
+    .join("");
+
+  return `<div class="rcv rcv--germany">
+    <header class="rcv-head">
+      <div class="rcv-head-main">
+        <h1 class="rcv-name">${esc(r.contact.name || "Your Name")}</h1>
+        ${roleLine(r)}
+      </div>
+      <div class="rcv-contact rcv-contact--stack">${contactStack}</div>
+    </header>
+    ${renderOrdered(r, order, labels, { skills: "grouped", rail: true })}
+    ${languagesSection(r, "Sprachen · Languages")}
+  </div>`;
+}
+
 function renderCanadian(r: ParsedResume): string {
   const order = normalizeSectionOrder(r.sectionOrder);
   return `<div class="rcv rcv--canadian">
@@ -809,6 +854,7 @@ const RENDERERS: Record<ThemeId, (r: ParsedResume) => string> = {
   terra: renderTerra,
   enhancv: renderEnhancv,
   europass: renderEuropass,
+  germany: renderGermany,
   canadian: renderCanadian,
   fotoram: renderFotoram,
   zety: renderZety,

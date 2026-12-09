@@ -11,6 +11,7 @@ export type ThemeId =
   | "terra"
   | "enhancv"
   | "europass"
+  | "germany"
   | "canadian"
   | "fotoram"
   | "zety"

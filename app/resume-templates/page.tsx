@@ -42,6 +42,7 @@ const THEMES: Array<{
   { id: "zety", name: "Zety", tagline: "Slate sidebar", bestFor: "Operations, sales, project leads" },
   { id: "fotoram", name: "Fotoram", tagline: "Photo header", bestFor: "Creative, EU markets" },
   { id: "europass", name: "Europass", tagline: "EU format", bestFor: "Europe, public sector, academia" },
+  { id: "germany", name: "Lebenslauf", tagline: "German tabular CV", bestFor: "Germany, Austria, Switzerland" },
   { id: "canadian", name: "Canadian", tagline: "Clean, no photo", bestFor: "Canada, US, conservative fields" },
 ];
 
