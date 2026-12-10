@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import type { ParsedResume, ThemeId } from "@/types";
 import { useResume } from "@/context/ResumeContext";
@@ -11,12 +12,17 @@ import { normalizeSectionOrder } from "@/lib/section-order";
 import FreeResumeForm from "@/components/FreeResumeForm";
 import ResumePreview from "@/components/ResumePreview";
 import UndoButton from "@/components/UndoButton";
-import ThemePicker from "@/components/ThemePicker";
-import TypographyControls from "@/components/TypographyControls";
-import FreeDownloadButton from "@/components/FreeDownloadButton";
-import FreeATSChecker from "@/components/FreeATSChecker";
-import JobMatchPanel from "@/components/JobMatchPanel";
 import ResumeUploader from "@/components/ResumeUploader";
+
+function PanelLoading() {
+  return <div className="py-5 text-center text-xs text-slate-500 dark:text-slate-400">Loading…</div>;
+}
+
+const ThemePicker = dynamic(() => import("@/components/ThemePicker"), { loading: PanelLoading });
+const TypographyControls = dynamic(() => import("@/components/TypographyControls"), { loading: PanelLoading });
+const FreeDownloadButton = dynamic(() => import("@/components/FreeDownloadButton"), { loading: PanelLoading });
+const FreeATSChecker = dynamic(() => import("@/components/FreeATSChecker"), { loading: PanelLoading });
+const JobMatchPanel = dynamic(() => import("@/components/JobMatchPanel"), { loading: PanelLoading });
 
 type Panel = "design" | "download" | null;
 type DesignTab = "templates" | "type";
@@ -29,6 +35,14 @@ export default function FreeBuildClient() {
   const [panel, setPanel] = useState<Panel>(null);
   const [designTab, setDesignTab] = useState<DesignTab>("templates");
   const [tab, setTab] = useState<Tab>("preview");
+
+  function onPreviewTabKeyDown(event: React.KeyboardEvent<HTMLElement>) {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+    const next = event.key === "Home" ? "preview" : event.key === "End" ? "review" : tab === "preview" ? "review" : "preview";
+    setTab(next);
+    requestAnimationFrame(() => document.getElementById(`builder-tab-${next}`)?.focus());
+  }
   const [a4Preview, setA4Preview] = useState(true);
   const review = useMemo(() => scoreResume(resume), [resume]);
   const reviewScore = review.score;
@@ -122,7 +136,7 @@ export default function FreeBuildClient() {
         <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
           {/* Toolbar */}
           <div className="flex flex-wrap items-center gap-2 px-3 py-2 border-b border-slate-200 dark:border-slate-800">
-            <div className="flex rounded-lg bg-slate-100 dark:bg-slate-800 p-0.5" role="tablist" aria-label="Preview mode">
+            <div className="flex rounded-lg bg-slate-100 dark:bg-slate-800 p-0.5" role="tablist" aria-label="Preview mode" onKeyDown={onPreviewTabKeyDown}>
               {([
                 { id: "preview", label: "Preview" },
                 { id: "review", label: `Check · ${reviewScore}` },
@@ -131,7 +145,10 @@ export default function FreeBuildClient() {
                   key={t.id}
                   type="button"
                   role="tab"
-                  aria-selected={tab === t.id}
+                                      id={`builder-tab-${t.id}`}
+                                      aria-selected={tab === t.id}
+                                      aria-controls="builder-panel"
+                                      tabIndex={tab === t.id ? 0 : -1}
                   onClick={() => setTab(t.id)}
                   className={`px-3 py-1.5 rounded-md text-[12.5px] font-semibold transition-colors ${
                     tab === t.id
@@ -225,6 +242,7 @@ export default function FreeBuildClient() {
             </div>
           )}
 
+          <div id="builder-panel" role="tabpanel" aria-labelledby={`builder-tab-${tab}`}>
           {tab === "preview" ? (
             <>
               <div className="bg-slate-200/70 dark:bg-slate-950 p-3 sm:p-5">
@@ -255,7 +273,7 @@ export default function FreeBuildClient() {
                   A4 pages
                 </label>
                 <span className="text-slate-300 dark:text-slate-700">·</span>
-                <span>ATS-safe text</span>
+                <span>ATS-friendly text</span>
                 {resume && <span className="ml-auto"><UndoButton /></span>}
               </div>
             </>
@@ -296,6 +314,7 @@ export default function FreeBuildClient() {
               </div>
             </div>
           )}
+          </div>
         </div>
       </div>
     </div>

@@ -18,7 +18,7 @@ Judge the resume the way a Google / Meta engineering screen would:
 5. Evidence for listed skills, not just a keyword list
 6. Education signal for students: GPA, coursework, graduation date
 7. GitHub / portfolio and project links for engineering roles
-8. Standard section headings, dates, and ATS-safe formatting
+8. Standard section headings, dates, and ATS-friendly formatting
 
 Return JSON in this exact shape:
 {

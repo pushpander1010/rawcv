@@ -506,7 +506,7 @@ function renderClassic(r: ParsedResume): string {
   const order = normalizeSectionOrder(r.sectionOrder);
   return `<div class="rcv rcv--classic">
     <header class="rcv-head rcv-head--center">
-      <h1 class="rcv-name">${esc(r.contact.name || "Your Name")}</h1>
+      <div class="rcv-name">${esc(r.contact.name || "Your Name")}</div>
       ${roleLine(r)}
       <div class="rcv-contact">${contactLine(r.contact)}</div>
     </header>
@@ -519,7 +519,7 @@ function renderMinimal(r: ParsedResume): string {
   const order = normalizeSectionOrder(r.sectionOrder);
   return `<div class="rcv rcv--minimal">
     <header class="rcv-head">
-      <h1 class="rcv-name">${esc(r.contact.name || "Your Name")}</h1>
+      <div class="rcv-name">${esc(r.contact.name || "Your Name")}</div>
       ${roleLine(r)}
       <div class="rcv-contact">${contactLine(r.contact)}</div>
     </header>
@@ -537,15 +537,15 @@ function renderModern(r: ParsedResume): string {
   const main = pick(order, ["summary", "experience", "projects"]);
   return `<div class="rcv rcv--modern">
     <aside class="rcv-side">
-      <h1 class="rcv-name">${esc(r.contact.name || "Your Name")}</h1>
+      <div class="rcv-name">${esc(r.contact.name || "Your Name")}</div>
       ${roleLine(r)}
       <div class="rcv-contact">${contactLine(r.contact)}</div>
       ${renderOrdered(r, side, {}, { skills: "tags" })}
       ${languagesSection(r)}
     </aside>
-    <main class="rcv-main">
+    <div class="rcv-main">
       ${renderOrdered(r, main, {}, {})}
-    </main>
+    </div>
   </div>`;
 }
 
@@ -557,7 +557,7 @@ function renderExecutive(r: ParsedResume): string {
   const right = rest.filter((k) => k === "skills");
   return `<div class="rcv rcv--executive">
     <header class="rcv-head rcv-head--band">
-      <h1 class="rcv-name">${esc(r.contact.name || "Your Name")}</h1>
+      <div class="rcv-name">${esc(r.contact.name || "Your Name")}</div>
       ${roleLine(r)}
       <div class="rcv-contact">${contactLine(r.contact)}</div>
     </header>
@@ -579,7 +579,7 @@ function renderCreative(r: ParsedResume): string {
     <header class="rcv-head">
       <div class="rcv-mono">${esc(initials(r.contact.name))}</div>
       <div class="rcv-head-copy">
-        <h1 class="rcv-name">${esc(r.contact.name || "Your Name")}</h1>
+        <div class="rcv-name">${esc(r.contact.name || "Your Name")}</div>
         ${roleLine(r)}
         <div class="rcv-contact">${contactLine(r.contact)}</div>
       </div>
@@ -595,7 +595,7 @@ function renderSharp(r: ParsedResume): string {
   const order = normalizeSectionOrder(r.sectionOrder);
   return `<div class="rcv rcv--sharp">
     <header class="rcv-head">
-      <h1 class="rcv-name">${esc(r.contact.name || "Your Name")}</h1>
+      <div class="rcv-name">${esc(r.contact.name || "Your Name")}</div>
       ${roleLine(r)}
       <div class="rcv-contact">${contactLine(r.contact)}</div>
     </header>
@@ -610,15 +610,15 @@ function renderNavy(r: ParsedResume): string {
   const main = pick(order, ["summary", "experience", "projects"]);
   return `<div class="rcv rcv--navy">
     <aside class="rcv-side">
-      <h1 class="rcv-name">${esc(r.contact.name || "Your Name")}</h1>
+      <div class="rcv-name">${esc(r.contact.name || "Your Name")}</div>
       ${roleLine(r)}
       <div class="rcv-contact">${contactLine(r.contact)}</div>
       ${renderOrdered(r, side, {}, { skills: "tags" })}
       ${languagesSection(r)}
     </aside>
-    <main class="rcv-main">
+    <div class="rcv-main">
       ${renderOrdered(r, main, { summary: "Profile" }, {})}
-    </main>
+    </div>
   </div>`;
 }
 
@@ -626,7 +626,7 @@ function renderTerra(r: ParsedResume): string {
   const order = normalizeSectionOrder(r.sectionOrder);
   return `<div class="rcv rcv--terra">
     <header class="rcv-head">
-      <h1 class="rcv-name">${esc(r.contact.name || "Your Name")}</h1>
+      <div class="rcv-name">${esc(r.contact.name || "Your Name")}</div>
       ${roleLine(r)}
       <div class="rcv-contact">${contactLine(r.contact)}</div>
     </header>
@@ -643,7 +643,7 @@ function renderEnhancv(r: ParsedResume): string {
     <header class="rcv-head">
       ${avatar(r)}
       <div>
-        <h1 class="rcv-name">${esc(r.contact.name || "Your Name")}</h1>
+        <div class="rcv-name">${esc(r.contact.name || "Your Name")}</div>
         ${roleLine(r)}
         <div class="rcv-contact">${contactLine(r.contact)}</div>
       </div>
@@ -663,7 +663,7 @@ function renderEuropass(r: ParsedResume): string {
     <header class="rcv-head">
       ${avatar(r)}
       <div>
-        <h1 class="rcv-name">${esc(r.contact.name || "Your Name")}</h1>
+        <div class="rcv-name">${esc(r.contact.name || "Your Name")}</div>
         ${roleLine(r)}
         <div class="rcv-contact">${contactLine(r.contact)}</div>
       </div>
@@ -700,7 +700,7 @@ function renderGermany(r: ParsedResume): string {
   return `<div class="rcv rcv--germany">
     <header class="rcv-head">
       <div class="rcv-head-main">
-        <h1 class="rcv-name">${esc(r.contact.name || "Your Name")}</h1>
+        <div class="rcv-name">${esc(r.contact.name || "Your Name")}</div>
         ${roleLine(r)}
       </div>
       <div class="rcv-contact rcv-contact--stack">${contactStack}</div>
@@ -714,7 +714,7 @@ function renderCanadian(r: ParsedResume): string {
   const order = normalizeSectionOrder(r.sectionOrder);
   return `<div class="rcv rcv--canadian">
     <header class="rcv-head">
-      <h1 class="rcv-name">${esc(r.contact.name || "Your Name")}</h1>
+      <div class="rcv-name">${esc(r.contact.name || "Your Name")}</div>
       ${roleLine(r)}
       <div class="rcv-contact">${contactLine(r.contact)}</div>
     </header>
@@ -729,7 +729,7 @@ function renderFotoram(r: ParsedResume): string {
     <header class="rcv-head">
       ${avatar(r)}
       <div>
-        <h1 class="rcv-name">${esc(r.contact.name || "Your Name")}</h1>
+        <div class="rcv-name">${esc(r.contact.name || "Your Name")}</div>
         ${roleLine(r)}
         <div class="rcv-contact">${contactLine(r.contact)}</div>
       </div>
@@ -745,15 +745,15 @@ function renderZety(r: ParsedResume): string {
   return `<div class="rcv rcv--zety">
     <aside class="rcv-side">
       ${avatar(r)}
-      <h1 class="rcv-name">${esc(r.contact.name || "Your Name")}</h1>
+      <div class="rcv-name">${esc(r.contact.name || "Your Name")}</div>
       ${roleLine(r)}
       <div class="rcv-contact">${contactLine(r.contact)}</div>
       ${sectionForKey("skills", r, { skills: "Skills" }, { skills: "tags" })}
       ${languagesSection(r)}
     </aside>
-    <main class="rcv-main">
+    <div class="rcv-main">
       ${renderOrdered(r, main, { summary: "Profile" }, {})}
-    </main>
+    </div>
   </div>`;
 }
 
@@ -763,7 +763,7 @@ function renderResumeio(r: ParsedResume): string {
     <header class="rcv-head">
       ${avatar(r)}
       <div>
-        <h1 class="rcv-name">${esc(r.contact.name || "Your Name")}</h1>
+        <div class="rcv-name">${esc(r.contact.name || "Your Name")}</div>
         ${roleLine(r)}
         <div class="rcv-contact">${contactLine(r.contact)}</div>
       </div>
@@ -777,7 +777,7 @@ function renderEditorial(r: ParsedResume): string {
   const order = normalizeSectionOrder(r.sectionOrder);
   return `<div class="rcv rcv--editorial">
     <header class="rcv-head">
-      <h1 class="rcv-name">${esc(r.contact.name || "Your Name")}</h1>
+      <div class="rcv-name">${esc(r.contact.name || "Your Name")}</div>
       ${roleLine(r)}
       <div class="rcv-contact">${contactLine(r.contact)}</div>
     </header>
@@ -790,7 +790,7 @@ function renderMaang(r: ParsedResume): string {
   const order = normalizeSectionOrder(r.sectionOrder);
   return `<div class="rcv rcv--maang">
     <header class="rcv-head">
-      <h1 class="rcv-name">${esc(r.contact.name || "Your Name")}</h1>
+      <div class="rcv-name">${esc(r.contact.name || "Your Name")}</div>
       <div class="rcv-contact">${contactLine(r.contact, "|")}</div>
     </header>
     ${renderOrdered(r, order, {
@@ -815,7 +815,7 @@ function renderOnyx(r: ParsedResume): string {
   return `<div class="rcv rcv--onyx">
     <header class="rcv-head">
       <div>
-        <h1 class="rcv-name">${esc(r.contact.name || "Your Name")}</h1>
+        <div class="rcv-name">${esc(r.contact.name || "Your Name")}</div>
         ${roleLine(r)}
       </div>
       <div class="rcv-contact">${contactLine(r.contact)}</div>
@@ -833,7 +833,7 @@ function renderAtlas(r: ParsedResume): string {
   return `<div class="rcv rcv--atlas">
     <header class="rcv-head">
       <div>
-        <h1 class="rcv-name">${esc(r.contact.name || "Your Name")}</h1>
+        <div class="rcv-name">${esc(r.contact.name || "Your Name")}</div>
         ${roleLine(r)}
       </div>
       <div class="rcv-contact">${contactLine(r.contact)}</div>
@@ -914,6 +914,6 @@ export function renderThemeHtml(
     ${fontOverride}
   </style>
 </head>
-<body><div id="resume-root" class="rcv-density-${typo.density}">${body}</div></body>
+<body><main id="resume-root" class="rcv-density-${typo.density}">${body}</main></body>
 </html>`;
 }

@@ -1,23 +1,29 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useResume } from "@/context/ResumeContext";
 import ResumeUploader from "@/components/ResumeUploader";
 import ATSScoreCard from "@/components/ATSScoreCard";
-import RelevanceScoreCard from "@/components/RelevanceScoreCard";
-import SuggestionsList from "@/components/SuggestionsList";
-import EnhancementList from "@/components/EnhancementList";
-import ThemePicker from "@/components/ThemePicker";
-import TypographyControls from "@/components/TypographyControls";
 import ResumePreview from "@/components/ResumePreview";
 import DownloadButton from "@/components/DownloadButton";
-import ChatBot from "@/components/ChatBot";import type { ATSResult, RelevanceResult, Suggestion } from "@/types";
 import ResizablePanels from "@/components/ResizablePanels";
 import UndoButton from "@/components/UndoButton";
 import ResetButton from "@/components/ResetButton";
-import AdBanner from "@/components/AdBanner";
 import Icon, { type IconName } from "@/components/Icon";
+import type { ATSResult, RelevanceResult, Suggestion } from "@/types";
+
+function PanelLoading() {
+  return <div className="py-8 text-center text-sm text-slate-500 dark:text-slate-400">Loading tool…</div>;
+}
+
+const RelevanceScoreCard = dynamic(() => import("@/components/RelevanceScoreCard"), { loading: PanelLoading });
+const SuggestionsList = dynamic(() => import("@/components/SuggestionsList"), { loading: PanelLoading });
+const EnhancementList = dynamic(() => import("@/components/EnhancementList"), { loading: PanelLoading });
+const ThemePicker = dynamic(() => import("@/components/ThemePicker"), { loading: PanelLoading });
+const TypographyControls = dynamic(() => import("@/components/TypographyControls"), { loading: PanelLoading });
+const ChatBot = dynamic(() => import("@/components/ChatBot"), { loading: PanelLoading });
 
 type Tab = "ats" | "relevance" | "suggestions" | "enhance" | "theme" | "chat";
 
@@ -43,9 +49,25 @@ export default function AnalyzePage() {
   const [enhancementLoading, setEnhancementLoading] = useState(false);
   const [enhancementError, setEnhancementError] = useState<string | null>(null);
 
+  function onTabKeyDown(event: React.KeyboardEvent<HTMLElement>) {
+    const current = TABS.findIndex((tab) => tab.id === activeTab);
+    let next = current;
+    if (event.key === "ArrowRight") next = (current + 1) % TABS.length;
+    else if (event.key === "ArrowLeft") next = (current - 1 + TABS.length) % TABS.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = TABS.length - 1;
+    else return;
+    event.preventDefault();
+    const id = TABS[next].id;
+    setActiveTab(id);
+    requestAnimationFrame(() => document.getElementById(`analysis-tab-${id}`)?.focus());
+  }
+
   // Sync jdInput when persisted jd rehydrates after mount
   useEffect(() => {
-    if (state.jd && !jdInput) setJdInput(state.jd);
+    if (!state.jd || jdInput) return;
+    const timer = window.setTimeout(() => setJdInput(state.jd), 0);
+    return () => window.clearTimeout(timer);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.jd]);
 
@@ -161,9 +183,9 @@ export default function AnalyzePage() {
         </div>
 
         {/* Tab bar */}
-        <nav className="flex gap-1.5 px-3 sm:px-4 py-2.5 overflow-x-auto scrollbar-hide border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900" aria-label="Analysis tools" role="tablist">
+        <nav className="flex gap-1.5 px-3 sm:px-4 py-2.5 overflow-x-auto scrollbar-hide border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900" aria-label="Analysis tools" role="tablist" onKeyDown={onTabKeyDown}>
           {TABS.map((tab) => (
-            <button key={tab.id} role="tab" aria-selected={activeTab === tab.id}
+            <button key={tab.id} id={`analysis-tab-${tab.id}`} role="tab" aria-selected={activeTab === tab.id} aria-controls="analysis-panel" tabIndex={activeTab === tab.id ? 0 : -1}
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center gap-1.5 px-3.5 py-2 text-[13px] font-medium whitespace-nowrap rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 ${
                 activeTab === tab.id
@@ -183,7 +205,7 @@ export default function AnalyzePage() {
         leftLabel="Analysis"
         rightLabel="Resume Preview"
         left={
-                  <div className={activeTab === "chat" ? "flex flex-col h-full overflow-hidden bg-white dark:bg-slate-900" : "p-4 sm:p-6 overflow-y-auto flex-1 bg-white dark:bg-slate-900"}>
+                  <div id="analysis-panel" role="tabpanel" aria-labelledby={`analysis-tab-${activeTab}`} className={activeTab === "chat" ? "flex flex-col h-full overflow-hidden bg-white dark:bg-slate-900" : "p-4 sm:p-6 overflow-y-auto flex-1 bg-white dark:bg-slate-900"}>
           {/* ATS */}
           {activeTab === "ats" && (
             <div className="space-y-5">

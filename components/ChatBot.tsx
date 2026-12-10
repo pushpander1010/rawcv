@@ -60,85 +60,6 @@ export default function ChatBot({ mode = "build", onComplete, onEnd }: Props) {
   const lastResetSignal   = useRef(state.chatResetSignal);
   const lastClearSignal   = useRef(state.chatClearSignal);
 
-  // ── Reset signal ──────────────────────────────────────────────────────────
-  useEffect(() => {
-    if (state.chatResetSignal === lastResetSignal.current) return;
-    lastResetSignal.current = state.chatResetSignal;
-
-    setMessages([]);
-    syncMessages([]);
-    localResumeRef.current = {};
-    setIsComplete(false);
-    setError(null);
-    setSectionHistory({});
-    setInput("");
-    greetingInFlight.current = false;
-    triggerGreeting(null);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state.chatResetSignal]);
-
-  // ── Clear chat signal (messages only — resume data stays intact) ──────────
-  useEffect(() => {
-    if (state.chatClearSignal === lastClearSignal.current) return;
-    lastClearSignal.current = state.chatClearSignal;
-
-    setMessages([]);
-    setIsComplete(false);
-    setError(null);
-    setInput("");
-    // Re-greet with current resume state so the AI knows where we left off
-    greetingInFlight.current = false;
-    triggerGreeting(localResumeRef.current as ParsedResume | null);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state.chatClearSignal]);
-
-  // ── Hydrate once session is ready ─────────────────────────────────────────
-  useEffect(() => {
-    if (!isHydrated) return;
-    if (initialised.current) return;
-    initialised.current = true;
-
-    // Snapshot once — never re-run on state.parsed change
-    const resumeSnapshot = state.parsed ?? null;
-    localResumeRef.current = resumeSnapshot ?? {};
-
-    // Restore persisted messages — skip greeting if history already exists
-    const persistedMessages = state.chatMessages ?? [];
-    if (persistedMessages.length > 0) {
-      setMessages(persistedMessages);
-      greetingInFlight.current = true; // prevent greeting from firing
-    } else {
-      triggerGreeting(resumeSnapshot);
-    }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isHydrated]);
-
-  // Sync ref if context updates externally (e.g. undo button)
-  // Skip if this was an internal update from applyResumeUpdate
-  useEffect(() => {
-    if (isInternalUpdate.current) return;
-    if (state.parsed) {
-      localResumeRef.current = state.parsed;
-    }
-  }, [state.parsed]);
-
-  // Persist messages to context/localStorage whenever they settle
-  // Skip during loading to avoid saving mid-flight partial states
-  // Skip empty arrays — never overwrite persisted messages with [] unless
-  // the user explicitly cleared chat (handled by the clear/reset signal handlers)
-  useEffect(() => {
-    if (!initialised.current || loading) return;
-    if (messages.length === 0) return; // don't wipe persisted history with an empty array
-    syncMessages(messages);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [messages, loading]);
-
-  // Auto-scroll (only the message list, never the window)
-  useEffect(() => {
-    const el = messagesRef.current;
-    if (el) el.scrollTop = el.scrollHeight;
-  }, [messages, loading]);
-
   // ── Greeting ───────────────────────────────────────────────────────────────
   async function triggerGreeting(parsed: ParsedResume | null) {
     if (greetingInFlight.current) return;
@@ -211,6 +132,94 @@ export default function ChatBot({ mode = "build", onComplete, onEnd }: Props) {
       // greetingInFlight stays true — greeting fires exactly once per session/reset
     }
   }
+
+
+  // ── Reset signal ──────────────────────────────────────────────────────────
+  useEffect(() => {
+    if (state.chatResetSignal === lastResetSignal.current) return;
+    lastResetSignal.current = state.chatResetSignal;
+
+    setMessages([]);
+    syncMessages([]);
+    localResumeRef.current = {};
+    setIsComplete(false);
+    setError(null);
+    setSectionHistory({});
+    setInput("");
+    greetingInFlight.current = false;
+    triggerGreeting(null);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.chatResetSignal]);
+
+  // ── Clear chat signal (messages only — resume data stays intact) ──────────
+  useEffect(() => {
+    if (state.chatClearSignal === lastClearSignal.current) return;
+    lastClearSignal.current = state.chatClearSignal;
+
+    setMessages([]);
+    setIsComplete(false);
+    setError(null);
+    setInput("");
+    // Re-greet with current resume state so the AI knows where we left off
+    greetingInFlight.current = false;
+    triggerGreeting(localResumeRef.current as ParsedResume | null);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.chatClearSignal]);
+
+  // ── Hydrate once session is ready ─────────────────────────────────────────
+  useEffect(() => {
+    if (!isHydrated) return;
+    if (initialised.current) return;
+    initialised.current = true;
+
+    // Snapshot once — never re-run on state.parsed change
+    const resumeSnapshot = state.parsed ?? null;
+    localResumeRef.current = resumeSnapshot ?? {};
+
+    // Restore persisted messages — skip greeting if history already exists
+    const persistedMessages = state.chatMessages ?? [];
+    if (persistedMessages.length > 0) {
+      const timer = window.setTimeout(() => setMessages(persistedMessages), 0);
+      greetingInFlight.current = true;
+      return () => window.clearTimeout(timer);
+    } else if (state.raw && !resumeSnapshot) {
+      const timer = window.setTimeout(() => setInput(`Build my resume from this extracted text:
+
+${state.raw}`), 0);
+      greetingInFlight.current = true;
+      return () => window.clearTimeout(timer);
+    } else {
+      const timer = window.setTimeout(() => triggerGreeting(resumeSnapshot), 0);
+      return () => window.clearTimeout(timer);
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isHydrated]);
+
+  // Sync ref if context updates externally (e.g. undo button)
+  // Skip if this was an internal update from applyResumeUpdate
+  useEffect(() => {
+    if (isInternalUpdate.current) return;
+    if (state.parsed) {
+      localResumeRef.current = state.parsed;
+    }
+  }, [state.parsed]);
+
+  // Persist messages to context/localStorage whenever they settle
+  // Skip during loading to avoid saving mid-flight partial states
+  // Skip empty arrays — never overwrite persisted messages with [] unless
+  // the user explicitly cleared chat (handled by the clear/reset signal handlers)
+  useEffect(() => {
+    if (!initialised.current || loading) return;
+    if (messages.length === 0) return; // don't wipe persisted history with an empty array
+    syncMessages(messages);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [messages, loading]);
+
+  // Auto-scroll (only the message list, never the window)
+  useEffect(() => {
+    const el = messagesRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [messages, loading]);
 
   // ── Send message ───────────────────────────────────────────────────────────
   const sendMessage = useCallback(

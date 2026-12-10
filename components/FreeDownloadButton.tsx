@@ -169,7 +169,7 @@ export default function FreeDownloadButton({ resume, theme, typography, onValida
       )}
 
       <p className="text-[11.5px] text-slate-500 dark:text-slate-400">
-        Free forever · no watermark · ATS-safe text PDF
+        Free forever · no watermark · ATS-friendly text PDF
       </p>
     </div>
   );

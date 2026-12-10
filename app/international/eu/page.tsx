@@ -5,12 +5,12 @@ import CountryChecker from "@/components/CountryChecker";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "EU / Europass Resume Format — Complete Guide & Template | rawcv",
+  title: "EU / Europass Resume Format — Complete Guide & Template",
   description:
-    "Learn the exact EU and Europass resume format: section order, photo rules, CEFR language levels, personal details requirements, and up to 3 pages. Free AI conversion tool included.",
+    "Learn EU and Europass CV structure, CEFR language levels, page length, photo conventions, and personal details, then convert your resume free with AI.",
   alternates: { canonical: "https://www.rawcv.com/international/eu" },
   openGraph: {
-    title: "EU / Europass Resume Format — Complete Guide | rawcv",
+    title: "EU / Europass Resume Format — Complete Guide",
     description:
       "Everything you need to write a European CV: photo, languages, personal info, section order, and Europass conventions. Convert your resume for free.",
     url: "https://www.rawcv.com/international/eu",
@@ -24,31 +24,31 @@ const jsonLd = {
   "@type": "Article",
   headline: "EU / Europass Resume Format — Complete Guide",
   description:
-    "Learn the exact EU and Europass resume format: section order, photo rules, CEFR language levels, personal details requirements, and up to 3 pages.",
+    "Learn EU and Europass resume structure, CEFR language levels, page length, and country-specific photo and personal-detail conventions.",
   author: { "@type": "Organization", name: "rawcv" },
   publisher: { "@type": "Organization", name: "rawcv", url: "https://www.rawcv.com" },
   url: "https://www.rawcv.com/international/eu",
   datePublished: "2026-07-01",
-  dateModified: "2026-07-07",
+  dateModified: "2026-12-10",
   mainEntityOfPage: "https://www.rawcv.com/international/eu",
 };
 
 const SECTION_ORDER = [
-  { num: 1, title: "Personal Information", desc: "Full name, address, phone, email, date of birth, nationality, and optionally marital status. This section is standard in EU resumes — unlike US/Canada where personal details are excluded." },
-  { num: 2, title: "Professional Photo", desc: "A professional headshot with a neutral background. EU recruiters expect a photo — it signals professionalism. Use a passport-style photo, not a selfie or casual snapshot." },
+  { num: 1, title: "Personal Information", desc: "Start with name, phone, email, and location. Address, nationality, date of birth, and other personal details are optional and country-dependent; marital status is usually unnecessary." },
+  { num: 2, title: "Professional Photo", desc: "Photo practices vary across Europe. If you include one, use a professional headshot with a neutral background; otherwise a photo-free CV is appropriate for many employers." },
   { num: 3, title: "Professional Summary", desc: "A 3-5 line overview of your career, key skills, and what you bring to the role. Tailor it to the specific job posting." },
   { num: 4, title: "Work Experience", desc: "Reverse chronological order. Include company name, job title, dates, and 3-5 descriptive bullet points per role. EU style values detailed context over ultra-concise bullets." },
   { num: 5, title: "Education", desc: "Degree, institution, graduation year, and relevant coursework or thesis topics if applicable." },
-  { num: 6, title: "Languages", desc: "List each language with a CEFR level (A1, A2, B1, B2, C1, C2) or descriptors like Native, Fluent, Advanced. This section is mandatory for EU resumes." },
+  { num: 6, title: "Languages", desc: "List relevant languages with a CEFR level (A1-C2) or an honest descriptor. Languages are especially useful for international and multilingual roles, but are not mandatory for every CV." },
   { num: 7, title: "Skills", desc: "Technical skills, tools, certifications, and competencies relevant to the role." },
   { num: 8, title: "Interests & Volunteer Work", desc: "Optional but valued in European CVs. Include relevant hobbies or volunteer experience that demonstrate soft skills or cultural fit." },
 ];
 
 const FAQ_ITEMS = [
-  { q: "Do I need a photo on my EU resume?", a: "Yes — a professional photo is strongly recommended for EU resumes. It is a standard convention across most European countries. Use a clean headshot with a neutral background." },
+  { q: "Do I need a photo on my EU resume?", a: "Not universally. Photo conventions differ by country, industry, and employer. Follow the vacancy instructions; if you include a photo, use a clean headshot with a neutral background." },
   { q: "What CEFR level should I list for my languages?", a: "Be honest about your proficiency. A1-A2 = basic, B1-B2 = intermediate, C1-C2 = advanced/native. If you're unsure, test yourself on the CEFR self-assessment grid or take an official language test." },
-  { q: "How long should an EU resume be?", a: "Up to 3 pages is acceptable in Europe, especially for experienced professionals. This is longer than the typical US 1-page format." },
-  { q: "What is the Europass format?", a: "Europass is a standardized CV format created by the European Commission. It's widely accepted across EU member states and includes personal information, photo, languages, and a structured reverse-chronological layout." },
+  { q: "How long should an EU resume be?", a: "One or two focused pages are common. Detailed academic or senior-level CVs can be longer when the additional content is relevant." },
+  { q: "What is the Europass format?", a: "Europass is a standardized CV framework created by the European Commission. It structures personal information, experience, languages, and skills; a photo is optional." },
   { q: "Can I use rawcv to convert my resume to EU format?", a: "Yes — rawcv offers AI-powered format conversion. Upload your resume, select the EU format, and our AI will restructure your content to match European conventions while preserving all your factual information." },
 ];
 
@@ -79,7 +79,7 @@ export default function EUFormatPage() {
             </h1>
           </div>
           <p className="text-lg text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
-            The European CV format follows Europass conventions with personal details, a professional photo, language proficiency levels, and a detailed reverse-chronological structure. Up to 3 pages is standard.
+            European CV conventions vary. Europass provides a structured reverse-chronological format with languages and skills; photo and personal-detail choices should follow the country and employer.
           </p>
           <div className="flex flex-wrap gap-3 mt-6">
             <Link href="/international" className="px-5 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-bold hover:bg-brand-700 transition-colors shadow-lg shadow-brand-500/20">
@@ -97,13 +97,13 @@ export default function EUFormatPage() {
         {/* Key Stats */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           {[
-            { label: "Max Pages", value: "3", icon: "📄" },
-            { label: "Photo", value: "Required", icon: "📸" },
-            { label: "Languages", value: "CEFR Levels", icon: "🗣️" },
-            { label: "Personal Info", value: "Included", icon: "👤" },
+            { label: "Typical Pages", value: "1–3", icon: "" },
+            { label: "Photo", value: "Varies", icon: "" },
+            { label: "Languages", value: "CEFR Levels", icon: "" },
+            { label: "Personal Info", value: "Optional", icon: "" },
           ].map((stat) => (
             <div key={stat.label} className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 text-center">
-              <span className="text-2xl block mb-1">{stat.icon}</span>
+
               <p className="text-lg font-bold text-slate-900 dark:text-white">{stat.value}</p>
               <p className="text-xs text-slate-500 dark:text-slate-300">{stat.label}</p>
             </div>
@@ -113,7 +113,7 @@ export default function EUFormatPage() {
         {/* Section Order */}
         <section>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Section Order</h2>
-          <p className="text-sm text-slate-500 dark:text-slate-300 mb-6">Follow this exact order for maximum compatibility with EU recruiters and ATS systems.</p>
+          <p className="text-sm text-slate-500 dark:text-slate-300 mb-6">Use this common structure as a starting point, then adapt it to the country, employer, and role.</p>
           <div className="space-y-4">
             {SECTION_ORDER.map((section) => (
               <div key={section.num} className="flex gap-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5">
@@ -131,11 +131,11 @@ export default function EUFormatPage() {
 
         {/* CEFR Levels */}
         <section className="rounded-3xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 shadow-md">
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4">🗣️ CEFR Language Levels Explained</h2>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4">CEFR Language Levels Explained</h2>
           <div className="space-y-3">
             {[
               { level: "A1-A2", label: "Basic", desc: "Can understand and use everyday expressions. Can introduce yourself and handle simple interactions." },
-              { level: "B1-B2", label: "Intermediate", desc: "Can deal with most travel situations. Can produce connected text and explain opinions. B2 is the minimum for professional work." },
+              { level: "B1-B2", label: "Intermediate", desc: "Can deal with most travel situations. Can produce connected text and explain opinions. B2 is often sufficient for professional communication, but requirements vary." },
               { level: "C1-C2", label: "Advanced", desc: "Can use language flexibly for social, academic, and professional purposes. C2 is near-native proficiency." },
             ].map((item) => (
               <div key={item.level} className="flex gap-3 rounded-xl bg-slate-50 dark:bg-slate-800 p-4">
@@ -153,25 +153,25 @@ export default function EUFormatPage() {
 
         {/* Tips */}
         <section className="rounded-3xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 shadow-md">
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4">💡 EU Resume Tips</h2>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4">EU Resume Tips</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div>
-              <p className="text-xs font-bold text-emerald-700 dark:text-emerald-300 uppercase tracking-wide mb-2">✅ Do</p>
+              <p className="text-xs font-bold text-emerald-700 dark:text-emerald-300 uppercase tracking-wide mb-2">Do</p>
               <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-300">
-                <li>• Include a professional photo with neutral background</li>
+                <li>• Include a professional photo only when appropriate or requested</li>
                 <li>• List languages with CEFR levels</li>
-                <li>• Include nationality and date of birth</li>
-                <li>• Be detailed — 3 pages is fine for experienced roles</li>
+                <li>• Add nationality or date of birth only when customary and relevant</li>
+                <li>• Use enough detail to prove relevance without adding filler</li>
                 <li>• Include volunteer work and interests</li>
               </ul>
             </div>
             <div>
-              <p className="text-xs font-bold text-red-600 dark:text-red-300 uppercase tracking-wide mb-2">❌ Don&apos;t</p>
+              <p className="text-xs font-bold text-red-600 dark:text-red-300 uppercase tracking-wide mb-2">Avoid</p>
               <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-300">
-                <li>• Don&apos;t use US-style ultra-concise bullets</li>
-                <li>• Don&apos;t skip the languages section</li>
+                <li>• Don&apos;t make bullets so brief that your contribution is unclear</li>
+                <li>• Don&apos;t omit relevant language skills for international roles</li>
                 <li>• Don&apos;t use unprofessional selfies as your photo</li>
-                <li>• Don&apos;t exceed 3 pages (unless applying for senior roles)</li>
+                <li>• Don&apos;t add pages just to appear more experienced</li>
                 <li>• Don&apos;t forget to tailor your summary to each application</li>
               </ul>
             </div>

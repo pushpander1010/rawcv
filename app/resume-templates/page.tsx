@@ -5,46 +5,20 @@ import type { Metadata } from "next";
 import type { ParsedResume, ThemeId } from "@/types";
 import { renderThemeBody } from "@/lib/theme-renderer";
 import { RESUME_CSS } from "@/lib/resume-styles";
+import { THEMES } from "@/data/themes";
 
 export const metadata: Metadata = {
-  title: "Resume Templates — 18 Professional, ATS-Safe Designs | rawcv",
+  title: "Free ATS-Friendly Resume Templates — 19 Designs",
   description:
-    "Explore 18 free resume templates — MAANG, Onyx, Classic, Minimal, Modern, Executive, Atlas, Editorial, Europass, Canadian and more. ATS-safe, typeset for one clean page, and free to download.",
+    "Explore 19 free ATS-friendly resume templates with live previews and selectable-text PDF downloads. No signup or watermark.",
   alternates: { canonical: "https://www.rawcv.com/resume-templates" },
   openGraph: {
-    title: "Resume Templates — 18 Professional, ATS-Safe Designs | rawcv",
+    title: "Free ATS-Friendly Resume Templates — 19 Designs",
     description:
-      "18 free resume templates, typeset for one clean A4 page. ATS-safe, no watermark, no signup.",
+      "19 free resume templates with selectable-text export, clean reading order, no watermark, and no signup.",
     url: "https://www.rawcv.com/resume-templates",
   },
 };
-
-const THEMES: Array<{
-  id: ThemeId;
-  name: string;
-  tagline: string;
-  bestFor: string;
-}> = [
-  { id: "maang", name: "MAANG", tagline: "Dense, plain, ATS-first", bestFor: "Google, Amazon, Meta, Apple, Netflix" },
-  { id: "onyx", name: "Onyx", tagline: "Premium serif", bestFor: "Senior ICs, managers, consulting" },
-  { id: "atlas", name: "Atlas", tagline: "Swiss precision", bestFor: "Tech, product, consulting" },
-  { id: "editorial", name: "Editorial", tagline: "Warm magazine", bestFor: "Design, writing, creative leads" },
-  { id: "classic", name: "Classic", tagline: "Timeless serif", bestFor: "Finance, law, academia" },
-  { id: "minimal", name: "Minimal", tagline: "Quiet and airy", bestFor: "Design, research, any industry" },
-  { id: "modern", name: "Modern", tagline: "Dark sidebar", bestFor: "Startups, engineering, marketing" },
-  { id: "executive", name: "Executive", tagline: "Senior authority", bestFor: "Directors, VPs, C-suite" },
-  { id: "navy", name: "Navy", tagline: "Navy + gold", bestFor: "Finance, consulting, management" },
-  { id: "creative", name: "Creative", tagline: "Violet timeline", bestFor: "Brand, media, art direction" },
-  { id: "enhancv", name: "Enhancv", tagline: "Blue, two column", bestFor: "Product, engineering, growth" },
-  { id: "terra", name: "Terra", tagline: "Warm serif", bestFor: "Education, hospitality, publishing" },
-  { id: "sharp", name: "Sharp", tagline: "Mono, high contrast", bestFor: "Engineering, data, architecture" },
-  { id: "resumeio", name: "Resume.io", tagline: "Soft and friendly", bestFor: "General, early career" },
-  { id: "zety", name: "Zety", tagline: "Slate sidebar", bestFor: "Operations, sales, project leads" },
-  { id: "fotoram", name: "Fotoram", tagline: "Photo header", bestFor: "Creative, EU markets" },
-  { id: "europass", name: "Europass", tagline: "EU format", bestFor: "Europe, public sector, academia" },
-  { id: "germany", name: "Lebenslauf", tagline: "German tabular CV", bestFor: "Germany, Austria, Switzerland" },
-  { id: "canadian", name: "Canadian", tagline: "Clean, no photo", bestFor: "Canada, US, conservative fields" },
-];
 
 const SAMPLE: ParsedResume = {
   contact: {
@@ -110,7 +84,7 @@ const FAQS = [
   },
   {
     q: "Are the templates ATS-friendly?",
-    a: "Yes. Each design avoids tables, text boxes, and image-based text, exports as selectable text, and normalises dates. We test them against Workday, Greenhouse, Lever, and Taleo parsing.",
+    a: "Each design exports selectable text with clear section headings and avoids text boxes. ATS behaviour varies by employer, so always inspect the exported text and use our checker as editing guidance rather than a guarantee.",
   },
   {
     q: "Can I switch templates after I start?",
@@ -132,7 +106,7 @@ export default function ResumeTemplatesPage() {
     "@type": "CollectionPage",
     name: "Resume Templates",
     description:
-      "18 free, ATS-safe resume templates. Typeset for one clean A4 page, with instant PDF download.",
+      "19 free, ATS-friendly resume templates. Typeset for one clean A4 page, with instant PDF download.",
     url: "https://www.rawcv.com/resume-templates",
     numberOfItems: THEMES.length,
     itemListElement: THEMES.map((t, i) => ({
@@ -163,29 +137,29 @@ export default function ResumeTemplatesPage() {
       <Script id="resume-templates-collection-jsonld" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Script id="resume-templates-faq-jsonld" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
 
-      <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-white">
+      <main className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-white">
         {/* Hero */}
         <section className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/40">
           <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
             <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Resume templates", href: "/resume-templates" }]} />
             <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
               <div>
-                <p className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-slate-400 dark:text-slate-500 mb-3">
+                <p className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400 mb-3">
                   The gallery
                 </p>
                 <h1 className="text-[32px] sm:text-[44px] font-bold tracking-[-0.03em] leading-[1.05]">
-                  18 templates.
+                  19 free ATS-friendly resume templates.
                   <br />
                   <span className="font-serif italic font-normal text-blue-600">One clean page.</span>
                 </h1>
                 <p className="mt-4 max-w-xl text-[14.5px] leading-relaxed text-slate-500 dark:text-slate-400">
-                  Every design is typeset for A4, tested for ATS parsing, and free to export.
+                  Every design is typeset for A4 and clear text extraction, and is free to export.
                   Pick one, swap the content, and download a PDF in minutes.
                 </p>
               </div>
               <div className="flex flex-wrap gap-x-6 gap-y-2 text-[12px] text-slate-500 dark:text-slate-400 lg:pb-1">
                 <span><strong className="text-slate-900 dark:text-white font-semibold">18</strong> designs</span>
-                <span><strong className="text-slate-900 dark:text-white font-semibold">100%</strong> ATS-safe</span>
+                <span><strong className="text-slate-900 dark:text-white font-semibold">100%</strong> selectable text</span>
                 <span><strong className="text-slate-900 dark:text-white font-semibold">$0</strong> forever</span>
               </div>
             </div>
@@ -202,11 +176,11 @@ export default function ResumeTemplatesPage() {
                   Featured · Big-tech layout
                 </p>
                 <h2 className="text-[26px] sm:text-[32px] font-bold tracking-[-0.025em] leading-[1.05]">
-                  MAANG — the resume that gets selected.
+                  MAANG — a focused big-tech resume layout.
                 </h2>
                 <p className="mt-3 text-[13.5px] leading-relaxed text-slate-300">
-                  Modelled on the format behind big-tech callbacks: the Jake’s Resume lineage used
-                  for Google, Amazon, Meta, Apple, and Netflix screens. One column, serif type,
+                  Inspired by the widely used Jake’s Resume format for technical applications.
+                  One column, serif type,
                   centered contact, ruled headings, Education/Experience/Projects/Skills — and a
                   full page of measurable work.
                 </p>
@@ -276,9 +250,9 @@ export default function ResumeTemplatesPage() {
                 <div className="flex items-center justify-between gap-2 px-3.5 py-3 border-t border-slate-100 dark:border-slate-800">
                   <div className="min-w-0">
                     <p className="text-[13px] font-semibold text-slate-900 dark:text-white truncate">{theme.name}</p>
-                    <p className="text-[11px] text-slate-400 dark:text-slate-500 truncate">{theme.tagline}</p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">{theme.tagline}</p>
                   </div>
-                  <span className="text-[11px] font-semibold text-slate-400 dark:text-slate-500 group-hover:text-blue-600 dark:group-hover:text-blue-400 shrink-0 transition-colors">
+                  <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 shrink-0 transition-colors">
                     Use →
                   </span>
                 </div>
@@ -299,11 +273,11 @@ export default function ResumeTemplatesPage() {
             <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
               {[
                 { k: "Conservative", t: "Classic · Minimal · Canadian", d: "Finance, law, government, healthcare, and academia. Single column, serif or quiet sans, zero ornament." },
-                { k: "Modern", t: "MAANG · Atlas · Modern · Editorial", d: "Tech, product, design, and consulting. MAANG is the plain, dense, ATS-first layout used in big-tech hiring." },
-                { k: "Regional", t: "Europass · Canadian", d: "Europe expects languages and sometimes a photo; Canada expects no photo and no personal details." },
+                { k: "Modern", t: "MAANG · Atlas · Modern · Editorial", d: "Tech, product, design, and consulting. MAANG is a plain, dense layout suited to technical applications." },
+                { k: "Regional", t: "Europass · Canadian", d: "European language and photo conventions vary by country and employer; Canadian resumes are normally photo-free and avoid unnecessary personal details." },
               ].map((g) => (
                 <div key={g.k} className="border-t-2 border-slate-900 dark:border-white pt-4">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400 dark:text-slate-500">{g.k}</p>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">{g.k}</p>
                   <p className="mt-2 text-[14px] font-semibold text-slate-900 dark:text-white">{g.t}</p>
                   <p className="mt-1.5 text-[12.5px] leading-relaxed text-slate-500 dark:text-slate-400">{g.d}</p>
                 </div>
@@ -337,7 +311,7 @@ export default function ResumeTemplatesPage() {
             </Link>
           </div>
         </section>
-      </div>
+      </main>
     </>
   );
 }

@@ -11,7 +11,7 @@ export default function ThemeToggle({ compact = false }: { compact?: boolean }) 
       onClick={toggle}
       aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
       className={`inline-flex items-center justify-center rounded-full border transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-        compact ? "w-8 h-8" : "w-9 h-9"
+        compact ? "w-10 h-10" : "w-11 h-11"
       } ${
         isDark
           ? "bg-slate-800 border-slate-700 text-slate-200 hover:bg-slate-700"

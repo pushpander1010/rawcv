@@ -1,10 +1,12 @@
 import Link from "next/link";
+import Image from "next/image";
+import { THEMES } from "@/data/themes";
 import Script from "next/script";
 import Breadcrumb from "@/components/Breadcrumb";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "How to Use rawcv — AI Resume Builder Guide",
+  title: "How to Use the Free AI Resume Builder",
   description: "Step-by-step guide to building, analyzing, and optimizing your resume with rawcv. Learn ATS scoring, JD matching, AI suggestions, and PDF download.",
   alternates: { canonical: "https://www.rawcv.com/how-to" },
 };
@@ -82,14 +84,14 @@ export default function HowToPage() {
         "currency": "USD",
         "value": "0"
       },
-      "supply": ["20 free credits on signup"],
+      "supply": ["Resume file (optional)"],
       "tool": ["Web browser", "Resume file (PDF/DOCX/TXT)"],
       "step": [
         {
           "@type": "HowToStep",
           "position": 1,
-          "name": "Create a free account",
-          "text": "Go to rawcv.com/analyze and sign up with your email address. Once registered you receive 20 free credits instantly. Credits are consumed per AI operation so you can run several analyses before needing to top up."
+          "name": "Choose how to start",
+          "text": "Open the ATS analyzer to upload an existing resume, or use the builder or AI chat to start from scratch. No account, payment, or credits are required."
         },
         {
           "@type": "HowToStep",
@@ -131,7 +133,7 @@ export default function HowToPage() {
           "@type": "HowToStep",
           "position": 8,
           "name": "Choose a theme and download PDF",
-          "text": "Open the Theme tab on the Analyze page and pick from 8 professionally designed themes including Classic, Modern, Minimal, Executive, Creative, Navy, Sharp, and Terra. Each previews in real time. Click Download PDF — PDF downloads are free and do not consume credits."
+          "text": "Open the Theme tab on the Analyze page and choose from 19 professionally designed themes. Each previews in real time. Click Download PDF to export a free, watermark-free document."
         }
       ]
     };
@@ -146,7 +148,7 @@ export default function HowToPage() {
       </div>
 
       {/* Hero */}
-      <div className="relative overflow-hidden bg-gradient-to-b from-brand-50 dark:from-slate-900 to-white dark:to-slate-900 border-b border-slate-100 dark:border-slate-800 px-6 py-16">
+      <div className="relative overflow-hidden bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 px-6 py-16">
         <div className="relative max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
           <div className="md:col-span-8 text-center md:text-left space-y-4">
             <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-200 uppercase tracking-wide">
@@ -166,13 +168,14 @@ export default function HowToPage() {
             </div>
           </div>
           <div className="md:col-span-4 hidden md:block">
-            <div className="relative rounded-2xl overflow-hidden shadow-lg border border-brand-100 dark:border-brand-800 bg-white dark:bg-slate-900 p-1.5 transform hover:scale-[1.02] transition-transform duration-300">
-              <img 
-                src="/resume_guide_illustration.jpg" 
-                alt="rawcv Builder Guide Illustration" 
-                className="w-full h-auto rounded-xl object-cover"
-              />
-            </div>
+            <Image
+              src="/resume_guide_illustration.jpg"
+              alt="Resume builder guide illustration"
+              width={1280}
+              height={698}
+              priority
+              className="w-full h-auto rounded-xl border border-slate-200 dark:border-slate-800"
+            />
           </div>
         </div>
       </div>
@@ -210,55 +213,22 @@ export default function HowToPage() {
         <main className="flex-1 min-w-0">
 
           {/* GETTING STARTED */}
-          <DocSection id="getting-started" badge="Start here" title="Getting started" subtitle="Create your free account and understand how rawcv works before you dive in.">
-
-            <Step number={1} title="Create a free account">
-              <p>Go to <Link href="/analyze" className="text-brand-600 hover:underline font-medium">rawcv.com/analyze</Link> and sign up with your email address. No credit card required.</p>
-              <p>Once registered you receive <strong className="text-slate-800 dark:text-slate-100">20 free credits</strong> instantly. Credits are consumed per AI operation so you can run several analyses before needing to top up.</p>
-              <img src="/register_screen.jpg" alt="Registration page showing email and password fields with Sign up button" className="w-full rounded-2xl my-6 border border-slate-200 dark:border-slate-700" />
+          <DocSection id="getting-started" badge="Start here" title="Getting started" subtitle="Upload an existing resume or build one from scratch — no account or credits required.">
+            <Step number={1} title="Choose how to start">
+              <p>Open the <Link href="/analyze" className="text-brand-600 hover:underline font-medium">ATS analyzer</Link> to upload a PDF, DOCX, or TXT resume. If you do not have one, use the <Link href="/build" className="text-brand-600 hover:underline font-medium">free builder</Link> or <Link href="/chat" className="text-brand-600 hover:underline font-medium">AI chat builder</Link>.</p>
+              <p>Every core feature is available without registration, payment, or a credit card.</p>
             </Step>
-
-            <Step number={2} title="Understand the credit system">
-              <p>rawcv uses a credit-based model so you only pay for what you use. Here is what each action costs:</p>
-              <div className="overflow-x-auto mt-3">
-                <table className="w-full text-xs border-collapse">
-                  <thead>
-                    <tr className="bg-slate-50 dark:bg-slate-800">
-                      <th className="text-left px-4 py-2 font-semibold text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Action</th>
-                      <th className="text-left px-4 py-2 font-semibold text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Credits used</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {[
-                      ["Parse / upload resume",     "0.5 - 1"],
-                      ["ATS score analysis",        "1"],
-                      ["JD relevance check",        "1"],
-                      ["AI suggestions",            "1 - 2"],
-                      ["Resume enhancement",        "1 - 2"],
-                      ["Tailor resume to JD",       "2"],
-                      ["Chat message (build/edit)", "0.5 - 1"],
-                      ["PDF download",              "Free"],
-                    ].map(([action, cost]) => (
-                      <tr key={action} className="border-b border-slate-100 dark:border-slate-800">
-                        <td className="px-4 py-2 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">{action}</td>
-                        <td className="px-4 py-2 border border-slate-200 dark:border-slate-700 font-medium text-brand-600">{cost}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <Callout type="tip">Your current credit balance is always visible in the top-right corner of the header. Click it to go to the credits page and top up.</Callout>
+            <Step number={2} title="Understand your saved draft">
+              <p>Your draft persists in this browser&apos;s localStorage so you can return later. Use <strong className="text-slate-800 dark:text-slate-100">Reset</strong> or clear site data to remove it.</p>
+              <p>When you use AI features, the relevant resume text, job description, or chat content is sent through rawcv&apos;s server to the AI provider. PDF exports are generated server-side with Chromium. Read the <Link href="/privacy" className="text-brand-600 hover:underline">Privacy Policy</Link> for processor details.</p>
             </Step>
-
             <Step number={3} title="Navigate the app">
-              <p>The top navigation bar gives you access to all tools:</p>
               <ul className="list-disc list-inside space-y-1 mt-2">
-                <li><strong className="text-slate-800 dark:text-slate-100">Dashboard</strong> - overview of your resume and quick actions</li>
-                <li><strong className="text-slate-800 dark:text-slate-100">Analyze</strong> - ATS score, JD match, AI suggestions, enhancement, and theme picker</li>
-                <li><strong className="text-slate-800 dark:text-slate-100">Tailor</strong> - rewrite your resume for a specific job description</li>
-                <li><strong className="text-slate-800 dark:text-slate-100">Chat</strong> - build or edit your resume conversationally with AI</li>
+                <li><strong className="text-slate-800 dark:text-slate-100">Builder</strong> - edit content, design, page fit, and export</li>
+                <li><strong className="text-slate-800 dark:text-slate-100">Analyze</strong> - ATS guidance, job match, suggestions, and enhancement</li>
+                <li><strong className="text-slate-800 dark:text-slate-100">Tailor</strong> - review changes for a specific job description</li>
+                <li><strong className="text-slate-800 dark:text-slate-100">Chat</strong> - build or edit conversationally with AI</li>
               </ul>
-              <img src="/navigation_screen.jpg" alt="Top navigation bar showing Dashboard, Analyze, Tailor, Chat, How to links and credit balance badge" className="w-full rounded-2xl my-6 border border-slate-200 dark:border-slate-700" />
             </Step>
           </DocSection>
 
@@ -266,9 +236,9 @@ export default function HowToPage() {
           {/* UPLOAD RESUME */}
           <DocSection id="upload-resume" badge="Step 1" title="Upload a resume" subtitle="The fastest way to get started - upload your existing PDF or DOCX and rawcv parses it instantly.">
 
-            <Step number={1} title="Go to the home page or dashboard">
-              <p>From the home page, scroll to the upload area in the hero section. If you are already logged in, the uploader appears immediately after the welcome message.</p>
-              <img src="/resume_upload_screen.jpg" alt="Home page hero with drag-and-drop upload zone" className="w-full rounded-2xl my-6 border border-slate-200 dark:border-slate-700" />
+            <Step number={1} title="Open the ATS analyzer">
+              <p>Go to the <Link href="/analyze" className="text-brand-600 hover:underline font-medium">Analyze page</Link>. The upload area appears when no resume is loaded, and you can replace the current file later.</p>
+              <Image src="/upload_illustration.jpg" alt="Resume upload illustration" width={1280} height={698} className="my-6 w-full rounded-xl border border-slate-200 dark:border-slate-700" />
             </Step>
 
             <Step number={2} title="Drag and drop or click to browse">
@@ -484,7 +454,7 @@ export default function HowToPage() {
             </Step>
 
             <Step number={3} title="Click Tailor Resume">
-              <p>Click the blue <strong className="text-slate-800 dark:text-slate-100">Tailor Resume</strong> button. This costs 2 credits because the AI rewrites multiple sections simultaneously. The process takes 10-30 seconds.</p>
+              <p>Click the blue <strong className="text-slate-800 dark:text-slate-100">Tailor Resume</strong> button. The AI rewrites multiple sections simultaneously. The process usually takes 10-30 seconds.</p>
               <Callout type="note">Tailoring rewrites your resume in memory. Your original is preserved and you can undo any changes using the Undo button.</Callout>
             </Step>
 
@@ -503,42 +473,33 @@ export default function HowToPage() {
 
             <Step number={6} title="Download the tailored resume">
               <p>Once you are happy with the changes click <strong className="text-slate-800 dark:text-slate-100">Download PDF</strong> in the top-right. Create a separate tailored version for each job you apply to.</p>
-              <Callout type="tip">A resume tailored to a specific job description consistently outperforms a generic one. It takes 30 seconds and costs 2 credits.</Callout>
+              <Callout type="tip">A resume tailored to a specific job description is usually more relevant than a generic one. Review every change before downloading.</Callout>
             </Step>
 
           </DocSection>
 
 
           {/* THEMES AND DOWNLOAD */}
-          <DocSection id="themes" badge="Download" title="Themes and downloading your PDF" subtitle="Pick a visual style and download a polished, ATS-safe PDF resume in one click.">
+          <DocSection id="themes" badge="Download" title="Themes and downloading your PDF" subtitle="Pick a visual style and download a polished, ATS-friendly PDF resume in one click.">
 
             <Step number={1} title="Open the Theme tab">
               <p>On the <Link href="/analyze" className="text-brand-600 hover:underline">Analyze page</Link>, click the <strong className="text-slate-800 dark:text-slate-100">Theme</strong> tab. You can also access the theme picker from the Chat page by clicking <strong className="text-slate-800">Change theme</strong> above the preview.</p>
             </Step>
 
             <Step number={2} title="Choose a theme">
-              <p>rawcv includes 8 professionally designed themes:</p>
+              <p>rawcv includes 19 professionally designed themes:</p>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3">
-                {[
-                  { name: "Classic",   desc: "Clean serif, traditional" },
-                  { name: "Modern",    desc: "Sans-serif, colour accents" },
-                  { name: "Minimal",   desc: "Maximum whitespace" },
-                  { name: "Executive", desc: "Bold header, formal" },
-                  { name: "Creative",  desc: "Sidebar, colour blocks" },
-                  { name: "Navy",      desc: "Dark navy header" },
-                  { name: "Sharp",     desc: "Geometric, high contrast" },
-                  { name: "Terra",     desc: "Warm earth tones" },
-                ].map((t) => (
+                {THEMES.map((t) => (
                   <div key={t.name} className="rounded-xl border border-slate-200 dark:border-slate-700 p-3 text-center">
                     <div className="w-full h-16 rounded-lg bg-slate-100 dark:bg-slate-800 mb-2 flex items-center justify-center">
                       <span className="text-xs font-semibold text-slate-500 dark:text-slate-300">{t.name}</span>
                     </div>
                     <p className="text-xs font-semibold text-slate-800 dark:text-slate-100">{t.name}</p>
-                    <p className="text-[10px] text-slate-500 dark:text-slate-300 mt-0.5">{t.desc}</p>
+                    <p className="text-[10px] text-slate-500 dark:text-slate-300 mt-0.5">{t.tagline}</p>
                   </div>
                 ))}
               </div>
-              <Callout type="tip">For corporate roles use Classic, Modern, or Executive. Creative and Terra work well for design, marketing, and startup roles. All themes are ATS-safe.</Callout>
+              <Callout type="tip">For corporate roles use Classic, Modern, or Executive. Creative and Terra work well for design, marketing, and startup roles. All themes are ATS-friendly.</Callout>
             </Step>
 
             <Step number={3} title="Preview in real time">
@@ -547,7 +508,7 @@ export default function HowToPage() {
 
             <Step number={4} title="Download your PDF">
               <p>Click the <strong className="text-slate-800 dark:text-slate-100">Download PDF</strong> button in the top-right of the Analyze or Tailor page. The PDF is generated server-side and downloads automatically.</p>
-              <p>PDF downloads are <strong className="text-slate-800 dark:text-slate-100">free</strong> - they do not consume credits.</p>
+              <p>PDF downloads are <strong className="text-slate-800 dark:text-slate-100">free</strong> and do not add a watermark.</p>
               <Callout type="note">The downloaded PDF is a pixel-perfect render of the theme preview, optimised for both ATS parsing and human readability.</Callout>
             </Step>
 
@@ -555,14 +516,14 @@ export default function HowToPage() {
 
 
           {/* PRICING */}
-          <DocSection id="credits" badge="Free" title="100% Free" subtitle="rawcv is completely free to use. No credits, no subscriptions, no hidden fees.">
+          <DocSection id="free" badge="Free" title="100% Free" subtitle="rawcv is completely free to use. No credits, no subscriptions, no hidden fees.">
 
             <Step number={1} title="No account needed">
               <p>Just upload your resume and start analyzing. No sign-up, no credit card, no strings attached.</p>
             </Step>
 
             <Step number={2} title="All features included">
-              <p>ATS scoring, JD matching, AI suggestions, cover letter builder, PDF downloads — everything is free and unlimited.</p>
+              <p>ATS scoring, JD matching, AI suggestions, cover letter builder, and PDF downloads are included without payment. Fair-use rate limits keep the service reliable.</p>
             </Step>
 
             <Step number={3} title="Supported by ads">
@@ -576,15 +537,15 @@ export default function HowToPage() {
             <dl className="space-y-6" itemScope itemType="https://schema.org/FAQPage">
               {[
                 { q: "Is rawcv free to use?", a: "Yes — rawcv is completely free. No account needed, no credits, no subscriptions. Just upload and analyze." },
-                { q: "Does rawcv store my resume?", a: "No. Resume data is held in your browser session only. We do not permanently store your resume content on our servers. If you close the tab or refresh you will need to re-upload." },
+                { q: "Does rawcv store my resume?", a: "Drafts persist in your browser localStorage until you use Reset or clear site data. Resume text is processed by AI and PDF providers when you use those features, but rawcv does not permanently store it on its servers." },
                 { q: "What file formats does rawcv accept?", a: "rawcv accepts PDF, DOCX, and TXT files up to 5 MB. For best results use a single-column PDF without tables or text boxes." },
                 { q: "Can I use rawcv on mobile?", a: "Yes - rawcv is fully responsive. The chat, analysis, and download tools all work on mobile browsers. The split-panel layout on the Analyze page collapses to a single column on small screens." },
                 { q: "How accurate is the ATS score?", a: "rawcv combines rule-based checks (missing sections, date formatting, keyword density) with AI analysis. The score is a strong indicator of ATS compatibility but is not a guarantee - different ATS platforms have different rules." },
                 { q: "Can I undo changes?", a: "Yes. The Undo button in the Analyze and Chat pages reverts the last accepted change. You can undo multiple times to step back through your edit history." },
-                { q: "Do credits expire?", a: "There are no credits — rawcv is completely free with unlimited usage." },
-                { q: "What AI models does rawcv use?", a: "rawcv uses a mix of models from OpenAI, Anthropic, Google, and Together AI depending on the operation." },
+                { q: "Are there usage limits?", a: "There are no credits or subscriptions. Fair-use rate limits prevent automated abuse and keep the free service reliable." },
+                { q: "What AI models does rawcv use?", a: "rawcv currently routes AI requests through OpenCode Zen. The exact model can change by operation and availability." },
                 { q: "Can I create multiple versions of my resume?", a: "Yes - use the Tailor tool to create a job-specific version for each application. Each tailored version can be downloaded as a separate PDF." },
-                { q: "How do I contact support?", a: "Email us at support@rawcv.com. We typically respond within 24 hours on business days." },
+                { q: "How do I contact support?", a: "Email us at support@rawcv.com. We aim to respond within 24–48 hours on business days." },
               ].map((faq) => (
                 <div key={faq.q} itemProp="mainEntity" itemScope itemType="https://schema.org/Question" className="border-b border-slate-100 dark:border-slate-800 pb-6 last:border-0">
                   <dt className="font-semibold text-slate-900 dark:text-white mb-2" itemProp="name">{faq.q}</dt>
@@ -599,7 +560,7 @@ export default function HowToPage() {
           {/* Bottom CTA */}
           <div className="rounded-2xl bg-brand-600 p-8 text-center text-white mt-8">
             <h2 className="text-2xl font-bold mb-2">Ready to build your best resume?</h2>
-            <p className="text-brand-100 mb-6 text-sm">Create a free account and get 20 credits instantly. No credit card required.</p>
+            <p className="text-brand-100 mb-6 text-sm">Start building or analyzing your resume for free. No account or credit card required.</p>
             <div className="flex flex-wrap gap-3 justify-center">
               <Link href="/analyze" className="px-6 py-2.5 rounded-xl bg-white dark:bg-slate-900 text-brand-700 dark:text-brand-300 font-semibold text-sm hover:bg-brand-50 transition-colors">
                 Get started free

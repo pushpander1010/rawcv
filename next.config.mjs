@@ -18,7 +18,6 @@ const nextConfig = {
         headers: [
           { key: "X-Content-Type-Options",    value: "nosniff" },
           { key: "X-Frame-Options",            value: "DENY" },
-          { key: "X-XSS-Protection",           value: "1; mode=block" },
           { key: "Referrer-Policy",            value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy",         value: "camera=(), microphone=(), geolocation=()" },
           {
@@ -42,7 +41,7 @@ const nextConfig = {
             key: "Access-Control-Allow-Credentials",
             value: "true",
           },
-          // Content Security Policy — hardened (no unsafe-inline / unsafe-eval)
+          // Content Security Policy — no unsafe-eval; inline script is still required by Next.js.
           {
             key: "Content-Security-Policy",
             value: [
@@ -54,12 +53,12 @@ const nextConfig = {
               // as a transition — remove once Next.js CSP nonce support lands.
               // For now, keep unsafe-inline for script-src but
               // we DO remove unsafe-eval which was the critical gap.
-              "script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://partner.googleadservices.com https://www.googletagmanager.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://adservice.google.com https://www.google.com",
+              "script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com https://partner.googleadservices.com https://www.googletagmanager.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://adservice.google.com https://www.google.com",
               "style-src 'self' 'unsafe-inline'",
               "img-src 'self' data: https:",
               "font-src 'self' data:",
               "connect-src 'self' https://pagead2.googlesyndication.com https://www.google-analytics.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://adservice.google.com https://googleads.g.doubleclick.net https://www.google.com",
-              "frame-src https://www.youtube.com https://youtube.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com",
+              "frame-src https://www.youtube.com https://youtube.com https://www.google.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://googleads.g.doubleclick.net https://tpc.googlesyndication.com",
               "frame-ancestors 'none'",
               // Form actions restricted to self
               "form-action 'self'",
@@ -99,14 +98,12 @@ const nextConfig = {
       },
     ];
   },
-  experimental: {
-    serverComponentsExternalPackages: ["mammoth", "mupdf", "puppeteer", "puppeteer-core", "@sparticuz/chromium-min"],
-    // The PDF renderer inlines /public/fonts/rcv/*.woff2 as data URIs; make sure
-    // those files ship with the serverless function (public/ is CDN-only).
-    outputFileTracingIncludes: {
-      "/api/export": ["./public/fonts/rcv/**"],
-      "/api/export-free": ["./public/fonts/rcv/**"],
-    },
+  serverExternalPackages: ["mammoth", "mupdf", "puppeteer", "puppeteer-core", "@sparticuz/chromium-min"],
+  // The PDF renderer inlines /public/fonts/rcv/*.woff2 as data URIs; make sure
+  // those files ship with the serverless function (public/ is CDN-only).
+  outputFileTracingIncludes: {
+    "/api/export": ["./public/fonts/rcv/**"],
+    "/api/export-free": ["./public/fonts/rcv/**"],
   },
   webpack: (config, { isServer }) => {
     if (isServer) {

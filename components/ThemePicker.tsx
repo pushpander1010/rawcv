@@ -3,40 +3,7 @@
 import type { ThemeId } from "@/types";
 import { useResume } from "@/context/ResumeContext";
 
-export interface ThemeMeta {
-  id: ThemeId;
-  name: string;
-  note: string;
-  accent: string;
-  paper: string;
-  ink: string;
-}
-
-export const THEMES: ThemeMeta[] = [
-  { id: "maang", name: "MAANG", note: "Google/Meta · dense", accent: "#000000", paper: "#ffffff", ink: "#000000" },
-  { id: "onyx", name: "Onyx", note: "Premium · serif", accent: "#8a6a3f", paper: "#fffdf9", ink: "#1c1a17" },
-  { id: "classic", name: "Classic", note: "Serif · timeless", accent: "#22201d", paper: "#ffffff", ink: "#22201d" },
-  { id: "minimal", name: "Minimal", note: "Airy · editorial", accent: "#334155", paper: "#ffffff", ink: "#111827" },
-  { id: "modern", name: "Modern", note: "Dark sidebar", accent: "#8fb6d9", paper: "#1d2733", ink: "#ffffff" },
-  { id: "executive", name: "Executive", note: "Bold · senior", accent: "#c8a96a", paper: "#12161c", ink: "#ffffff" },
-  { id: "atlas", name: "Atlas", note: "Swiss · precise", accent: "#1e4ed8", paper: "#ffffff", ink: "#101828" },
-  { id: "editorial", name: "Editorial", note: "Magazine · warm", accent: "#8f3a22", paper: "#fffefb", ink: "#1a1714" },
-  { id: "navy", name: "Navy", note: "Navy · gold", accent: "#e5b96f", paper: "#0e2138", ink: "#ffffff" },
-  { id: "creative", name: "Creative", note: "Violet · timeline", accent: "#5b3df5", paper: "#ffffff", ink: "#16151c" },
-  { id: "enhancv", name: "Enhancv", note: "Blue · two column", accent: "#0b72e7", paper: "#ffffff", ink: "#0f172a" },
-  { id: "terra", name: "Terra", note: "Warm · serif", accent: "#9a4a24", paper: "#fffdf8", ink: "#2f241c" },
-  { id: "sharp", name: "Sharp", note: "Mono · stark", accent: "#0a0a0a", paper: "#ffffff", ink: "#0a0a0a" },
-  { id: "resumeio", name: "Resume.io", note: "Soft · friendly", accent: "#2563eb", paper: "#ffffff", ink: "#0f172a" },
-  { id: "zety", name: "Zety", note: "Slate sidebar", accent: "#93b4d1", paper: "#22303f", ink: "#ffffff" },
-  { id: "fotoram", name: "Fotoram", note: "Photo · gradient", accent: "#3a6ea5", paper: "#22303f", ink: "#ffffff" },
-  { id: "europass", name: "Europass", note: "EU · languages", accent: "#1c3f66", paper: "#ffffff", ink: "#0f172a" },
-  { id: "germany", name: "Lebenslauf", note: "Germany · tabular", accent: "#1f2937", paper: "#ffffff", ink: "#111827" },
-  { id: "canadian", name: "Canadian", note: "Clean · no photo", accent: "#b3202c", paper: "#ffffff", ink: "#111827" },
-];
-
-export function themeName(id: ThemeId): string {
-  return THEMES.find((t) => t.id === id)?.name ?? "Classic";
-}
+import { THEMES } from "@/data/themes";
 
 interface Props {
   onSelect?: (themeId: ThemeId) => void;
@@ -94,7 +61,7 @@ export default function ThemePicker({ onSelect }: Props) {
             <div className="mt-1.5 flex items-baseline justify-between gap-1">
               <span className="text-[12px] font-semibold text-slate-900 dark:text-white truncate">{theme.name}</span>
             </div>
-            <span className="block text-[10px] text-slate-400 dark:text-slate-500 truncate">{theme.note}</span>
+            <span className="block text-[10px] text-slate-500 dark:text-slate-400 truncate">{theme.note}</span>
           </button>
         );
       })}

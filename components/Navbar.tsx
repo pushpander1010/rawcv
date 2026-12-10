@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ThemeToggle from "@/components/ThemeToggle";
 
 const NAV_ITEMS = [
@@ -17,16 +17,23 @@ const NAV_ITEMS = [
 export default function Navbar() {
   const [open, setOpen] = useState(false);
 
+  useEffect(() => {
+    if (!open) return;
+    const close = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [open]);
+
   return (
-    <nav className="sticky top-0 z-50 w-full bg-white/95 dark:bg-slate-950/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <nav className="sticky top-0 z-50 w-full bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="h-16 flex items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-2.5 shrink-0" aria-label="rawcv home">
             <div className="w-7 h-7 rounded-md bg-slate-900 dark:bg-white flex items-center justify-center">
-              <span className="text-white dark:text-slate-900 font-bold text-[13px] leading-none">R</span>
+              <span aria-hidden="true" className="text-white dark:text-slate-900 font-bold text-[13px] leading-none">R</span>
             </div>
             <span className="text-[17px] font-bold tracking-tight text-slate-900 dark:text-white">
-              raw<span className="text-blue-600">cv</span>
+              raw<span className="text-blue-600 dark:text-blue-400">cv</span>
             </span>
           </Link>
 
@@ -54,8 +61,9 @@ export default function Navbar() {
 
             <button
               onClick={() => setOpen(!open)}
-              className="lg:hidden p-2 rounded-md text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-              aria-label="Menu"
+              className="lg:hidden min-h-11 min-w-11 p-2 rounded-md text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-controls="rawcv-mobile-menu"
               aria-expanded={open}
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -66,7 +74,7 @@ export default function Navbar() {
         </div>
 
         {open && (
-          <div className="lg:hidden pb-4 border-t border-slate-100 dark:border-slate-800 pt-2 space-y-0.5">
+          <div id="rawcv-mobile-menu" className="lg:hidden pb-4 border-t border-slate-100 dark:border-slate-800 pt-2 space-y-0.5">
             {NAV_ITEMS.map((item) => (
               <Link
                 key={item.href}

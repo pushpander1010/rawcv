@@ -1,59 +1,61 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
+import Icon, { type IconName } from "@/components/Icon";
 import Script from "next/script";
 import Breadcrumb from "@/components/Breadcrumb";
 
 export const metadata: Metadata = {
-  title: "About rawcv — AI Resume Builder & ATS Optimizer",
+  title: "About the Free AI Resume Builder",
   description:
-    "Learn about rawcv — the free AI-powered resume platform that helps job seekers build, analyze, and optimize resumes with ATS scoring, JD matching, and AI suggestions.",
+    "Learn how rawcv helps job seekers build and improve resumes with free AI chat, ATS guidance, job matching, practical suggestions, and PDF downloads.",
   alternates: { canonical: "https://www.rawcv.com/about" },
   openGraph: {
-    title: "About rawcv — AI Resume Builder & ATS Optimizer",
+    title: "About the Free AI Resume Builder",
     description:
-      "rawcv helps job seekers build better resumes with AI. ATS scoring, job description matching, AI suggestions, and polished PDF downloads — free to start.",
+      "rawcv helps job seekers build better resumes with AI. ATS scoring, job description matching, AI suggestions, and polished PDF downloads — free.",
     url: "https://www.rawcv.com/about",
     type: "website",
   },
 };
 
-const FEATURES = [
+const FEATURES: Array<{ icon: IconName; title: string; desc: string }> = [
   {
-    icon: "📊",
+    icon: "score",
     title: "ATS Score Analysis",
-    desc: "Applicant Tracking Systems filter out up to 75% of resumes before a human ever reads them. rawcv runs the same checks — missing sections, keyword density, date formatting, contact info — and gives you a score out of 100 with specific fixes.",
+    desc: "rawcv checks common resume issues — missing sections, keyword usage, date formatting, and contact information — then provides a score with specific fixes. It is guidance, not a score from an employer’s ATS.",
   },
   {
-    icon: "🎯",
+    icon: "target",
     title: "Job Description Matching",
     desc: "Paste any job posting and instantly see your relevance score, the keywords you're missing, and which skills to highlight. Stop guessing what each employer wants and tailor your resume with confidence.",
   },
   {
-    icon: "✨",
+    icon: "sparkles",
     title: "AI Suggestions",
     desc: "Get 3–15 targeted improvements covering weak action verbs, missing quantified achievements, and incomplete sections — all specific to your resume content, not generic advice.",
   },
   {
-    icon: "🔧",
+    icon: "trend",
     title: "Resume Enhancement",
     desc: "Transform vague responsibilities into strong, results-driven statements. Our AI rewrites weak bullet points while keeping your voice and facts intact — no JD required.",
   },
   {
-    icon: "💬",
+    icon: "chat",
     title: "Chat-based Resume Building",
     desc: "No resume yet? Describe your experience conversationally and our AI builds a formatted, professional resume for you. Edit any section by just telling the AI what to change.",
   },
   {
-    icon: "🎨",
+    icon: "layers",
     title: "Visual Themes & PDF Download",
-    desc: "Choose from Classic, Modern, Minimal, Executive, or Creative themes. Preview your resume live and download a clean, ATS-safe PDF ready to submit to any employer.",
+    desc: "Choose from Classic, Modern, Minimal, Executive, or Creative themes. Preview your resume live and download a clean, ATS-friendly PDF ready to submit to any employer.",
   },
 ];
 
 const VALUES = [
   {
     title: "Privacy first",
-    desc: "Your resume content is processed in-memory and never permanently stored on our servers. We don't sell your data or use it to train AI models.",
+    desc: "Resume drafts stay in your browser storage. Rawcv does not sell your resume data; third-party AI and hosting providers process it only as described in our Privacy Policy.",
   },
   {
     title: "Honest AI",
@@ -88,7 +90,7 @@ export default function AboutPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white">
+    <main className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white">
       <Script
         id="about-jsonld"
         type="application/ld+json"
@@ -100,7 +102,7 @@ export default function AboutPage() {
       </div>
 
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-brand-50 dark:from-slate-900 to-white dark:to-slate-900 border-b border-slate-100 dark:border-slate-800 px-6 py-16">
+      <section className="relative overflow-hidden bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 px-6 py-16">
         <div className="relative max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
           <div className="md:col-span-8 text-center md:text-left">
             <span className="inline-block mb-3 px-3 py-1 rounded-full text-xs font-semibold tracking-wide bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-200 uppercase">
@@ -126,13 +128,14 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="md:col-span-4 hidden md:block">
-            <div className="relative rounded-2xl overflow-hidden shadow-lg border border-brand-100 dark:border-brand-800 bg-white dark:bg-slate-900 p-1.5 transform hover:scale-[1.02] transition-transform duration-300">
-              <img 
-                src="/ats_illustration.jpg" 
-                alt="rawcv ATS Optimization Illustration" 
-                className="w-full h-auto rounded-xl object-cover"
-              />
-            </div>
+            <Image
+              src="/ats_illustration.jpg"
+              alt="Resume analysis illustration"
+              width={1280}
+              height={698}
+              priority
+              className="w-full h-auto rounded-xl border border-slate-200 dark:border-slate-800"
+            />
           </div>
         </div>
       </section>
@@ -162,7 +165,7 @@ export default function AboutPage() {
                 key={f.title}
                 className="rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 p-5"
               >
-                <div className="text-2xl mb-3" aria-hidden="true">{f.icon}</div>
+                <div className="mb-3 text-slate-700 dark:text-slate-200" aria-hidden="true"><Icon name={f.icon} size={20} /></div>
                 <h3 className="font-semibold text-slate-900 dark:text-white mb-2 text-sm">{f.title}</h3>
                 <p className="text-xs text-slate-500 dark:text-slate-300 leading-relaxed">{f.desc}</p>
               </div>
@@ -174,13 +177,13 @@ export default function AboutPage() {
         <section aria-labelledby="how-heading">
           <h2 id="how-heading" className="text-2xl font-bold mb-6">How it works</h2>
           <p className="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
-            rawcv is a web application — no download or installation required. It runs entirely in your browser and connects to AI models via a secure server-side proxy. Your resume content is never stored permanently; it lives in your browser session only.
+            rawcv is a web application — no download or installation required. It runs entirely in your browser and connects to AI models via a secure server-side proxy. Your resume content is never stored permanently; it persists in your browser localStorage until you reset it or clear site data.
           </p>
           <p className="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
             Under the hood, rawcv uses large language models (LLMs) accessed via OpenCode Zen to power its analysis, suggestion, and enhancement features. The ATS scoring combines rule-based checks with AI analysis to give you a comprehensive, actionable score.
           </p>
           <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-            PDF generation happens server-side using mupdf, producing clean, ATS-safe documents that render correctly in every applicant tracking system.
+            PDF generation happens server-side using Puppeteer and Chromium, producing selectable-text documents designed for reliable extraction. ATS behaviour still varies by employer.
           </p>
         </section>
 
@@ -227,6 +230,6 @@ export default function AboutPage() {
           <Link href="/terms" className="text-brand-600 hover:underline">Terms of Service</Link>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

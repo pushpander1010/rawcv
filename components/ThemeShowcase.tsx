@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { ParsedResume, ThemeId } from "@/types";
 import { renderThemeBody } from "@/lib/theme-renderer";
 import { RESUME_CSS } from "@/lib/resume-styles";
+import { THEMES } from "@/data/themes";
 
 const SAMPLE: ParsedResume = {
   contact: {
@@ -69,12 +70,10 @@ const SAMPLE: ParsedResume = {
   sectionOrder: ["summary", "experience", "projects", "education", "skills", "awards", "certifications"],
 };
 
-const SHOWCASE: Array<{ id: ThemeId; name: string; note: string; best: string }> = [
-  { id: "maang", name: "MAANG", note: "Jake's-style · ATS", best: "Google, Meta, Amazon, Apple, Netflix" },
-  { id: "onyx", name: "Onyx", note: "Premium serif", best: "Senior ICs, managers, consulting" },
-  { id: "atlas", name: "Atlas", note: "Swiss precision", best: "Tech, product, startups" },
-  { id: "editorial", name: "Editorial", note: "Warm magazine", best: "Design, writing, creative leads" },
-];
+const SHOWCASE = (["maang", "onyx", "atlas", "editorial"] as const).map((id) => {
+  const theme = THEMES.find((item) => item.id === id)!;
+  return { id, name: theme.name, note: theme.note, best: theme.bestFor };
+});
 
 export default function ThemeShowcase() {
   const [theme, setTheme] = useState<ThemeId>("maang");
@@ -98,7 +97,7 @@ export default function ThemeShowcase() {
           <div>
             <div className="flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              <p className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-slate-400 dark:text-slate-500">
+              <p className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
                 Live render · real A4 page
               </p>
             </div>
@@ -108,7 +107,7 @@ export default function ThemeShowcase() {
               <span className="font-serif italic font-normal text-blue-600">before you walk in.</span>
             </h2>
             <p className="mt-4 max-w-md text-[14px] leading-relaxed text-slate-500 dark:text-slate-400">
-              Eighteen design systems, one content model. Switch without retyping a word —
+              Nineteen design systems, one content model. Switch without retyping a word —
               the typography, hierarchy, and page fit update together.
             </p>
 
@@ -126,7 +125,7 @@ export default function ThemeShowcase() {
                   }`}
                 >
                   <span className="block text-[12.5px] font-semibold text-slate-900 dark:text-white">{t.name}</span>
-                  <span className="mt-0.5 block text-[10.5px] text-slate-400 dark:text-slate-500">{t.note}</span>
+                  <span className="mt-0.5 block text-[10.5px] text-slate-500 dark:text-slate-400">{t.note}</span>
                 </button>
               ))}
             </div>
@@ -153,7 +152,7 @@ export default function ThemeShowcase() {
               </div>
             </div>
             <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1 text-[9.5px] font-bold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400 shadow-sm whitespace-nowrap">
-              {active.name} · A4 · ATS-safe
+              {active.name} · A4 · ATS-friendly
             </div>
           </div>
         </div>

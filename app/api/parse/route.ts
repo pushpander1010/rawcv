@@ -8,9 +8,11 @@ export const runtime = "nodejs";
 export const maxDuration = 60;
 
 const MAX_SIZE = 5 * 1024 * 1024;
+const MAX_PDF_PAGES = 20;
+const MAX_RAW_CHARS = 30000;
+const MAX_AI_INPUT_CHARS = 12000;
 
 /* ---------------- HARD SAFE NORMALIZER ---------------- */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 function normalizeParsed(data: any): ParsedResume {
   const normalized = {
     contact: {
@@ -82,22 +84,23 @@ function detectMime(buf: Buffer): "pdf" | "docx" | "txt" | null {
 
 /* ---------------- PDF ---------------- */
 async function extractPdfText(buffer: Buffer): Promise<string> {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const mupdf = await import("mupdf") as any;
+    const mupdf = await import("mupdf") as any;
   const doc = mupdf.Document.openDocument(buffer, "application/pdf");
+  const pages = Math.min(doc.countPages(), MAX_PDF_PAGES);
   let text = "";
-  for (let i = 0; i < doc.countPages(); i++) {
+  for (let i = 0; i < pages; i++) {
     const page = doc.loadPage(i);
     text += page.toStructuredText("preserve-whitespace").asText() + "\n";
+    if (text.length > MAX_RAW_CHARS) break;
   }
-  return text.trim();
+  return text.trim().slice(0, MAX_RAW_CHARS);
 }
 
 /* ---------------- DOCX ---------------- */
 async function extractDocxText(buffer: Buffer): Promise<string> {
   const mammoth = await import("mammoth");
   const result = await mammoth.extractRawText({ buffer });
-  return result.value || "";
+  return (result.value || "").slice(0, MAX_RAW_CHARS);
 }
 
 /* ---------------- EXTRACT ---------------- */
@@ -110,7 +113,7 @@ async function extractText(file: File): Promise<string> {
   }
   if (mime === "pdf")  return extractPdfText(buffer);
   if (mime === "docx") return extractDocxText(buffer);
-  return buffer.toString("utf-8");
+  return buffer.toString("utf-8").slice(0, MAX_RAW_CHARS);
 }
 
 /* ---------------- API ---------------- */
@@ -143,6 +146,12 @@ Guidelines:
 export async function POST(req: NextRequest) {
   const auth = await requireAuth(req);
   if (auth instanceof NextResponse) return auth;
+
+  // Reject oversized uploads before touching multipart parsing.
+  const contentLength = req.headers.get("content-length");
+  if (contentLength && Number(contentLength) > MAX_SIZE + 1024 * 1024) {
+    return NextResponse.json({ error: "FILE_TOO_LARGE", message: "File exceeds 5 MB limit." }, { status: 400 });
+  }
 
   try {
     const formData = await req.formData();
@@ -179,18 +188,24 @@ export async function POST(req: NextRequest) {
     /* ── Charge credits before AI work ── */
 
     /* ── AI parse ── */
-    let parsed: ParsedResume;
     try {
-      const prompt = `Parse this resume:\n\n${rawText.slice(0, 12000)}`;
+      const prompt = `Parse this resume:\n\n${rawText.slice(0, MAX_AI_INPUT_CHARS)}`;
       const result = await complete(prompt, SYSTEM_PROMPT, { maxTokens: 5000 });
-      console.log("[parse] result — experience:", (result as any)?.experience?.length, "skills:", (result as any)?.skills?.length);
-      parsed = normalizeParsed(result);
+      const parsed = normalizeParsed(result);
+      return NextResponse.json({ success: true, parsed, raw: rawText });
     } catch (err) {
-      console.error("[parse] AI failed:", err);
-      parsed = normalizeParsed({});
+      console.error("[parse] AI failed");
+      // Never return success with an empty resume: surface a 502 and include
+      // the extracted text so the caller can still use or retry with it.
+      return NextResponse.json(
+        {
+          error: "AI_PARSE_FAILED",
+          message: "Automatic parsing failed, but the resume text was extracted. Please try again or continue with the extracted text.",
+          raw: rawText,
+        },
+        { status: 502 }
+      );
     }
-
-    return NextResponse.json({ success: true, parsed, raw: rawText });
   } catch (err) {
     console.error("[parse] unexpected error:", err);
     return NextResponse.json(

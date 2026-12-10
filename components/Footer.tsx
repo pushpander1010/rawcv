@@ -10,7 +10,7 @@ export default function Footer() {
               <div className="w-7 h-7 rounded-md bg-slate-900 dark:bg-white flex items-center justify-center">
                 <span className="text-white dark:text-slate-900 font-bold text-[13px] leading-none">R</span>
               </div>
-              <span className="font-bold text-[17px] text-slate-900 dark:text-white">raw<span className="text-blue-600">cv</span></span>
+              <span className="font-bold text-[17px] text-slate-900 dark:text-white">raw<span className="text-blue-600 dark:text-blue-400">cv</span></span>
             </Link>
             <p className="text-[13.5px] text-slate-500 dark:text-slate-300 leading-relaxed max-w-xs">
               Free AI-powered resume builder with ATS scoring, job matching, and instant PDF downloads.
@@ -37,7 +37,7 @@ export default function Footer() {
             <ul className="space-y-2.5">
               {[
                 { href: "/resume-templates", label: "Templates" },
-                { href: "/resume-examples/software-engineer", label: "Examples" },
+                { href: "/resume-examples", label: "Examples" },
                 { href: "/how-to", label: "How-To Guide" },
                 { href: "/blog", label: "Blog" },
               ].map((l) => (
@@ -62,8 +62,8 @@ export default function Footer() {
         </div>
 
         <div className="pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-[12.5px] text-slate-400 dark:text-slate-500">© {new Date().getFullYear()} rawcv. All rights reserved.</p>
-          <p className="text-[12.5px] text-slate-400 dark:text-slate-500">Free AI resume tools for job seekers worldwide</p>
+          <p className="text-[12.5px] text-slate-500 dark:text-slate-400">© {new Date().getFullYear()} rawcv. All rights reserved.</p>
+          <p className="text-[12.5px] text-slate-500 dark:text-slate-400">Free AI resume tools for job seekers worldwide</p>
         </div>
       </div>
     </footer>

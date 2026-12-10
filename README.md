@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# rawcv
 
-## Getting Started
+Free AI resume builder, ATS guidance, job-description matching, chat editing, cover letters, and PDF/Word/text export. No accounts or payments.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 App Router, React 19, TypeScript, Tailwind CSS
+- OpenCode Zen for AI inference
+- Puppeteer + matching Sparticuz Chromium for selectable-text PDFs
+- MuPDF/Mammoth for PDF/DOCX text extraction
+- Upstash Redis for distributed burst and daily rate limits
+- Vercel Analytics and consent-gated Google AdSense
+
+## Run locally
 
 ```bash
+npm ci
+cp .env.example .env.local
+# Fill in the required provider keys
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. Production-mode verification uses:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Quality gates
 
-## Learn More
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npm audit
+```
 
-To learn more about Next.js, take a look at the following resources:
+CI runs the same checks on pushes and pull requests. Tests cover every article and role canonical/title, sitemap integrity, all 19 resume renderers, rate limits, origin checks, and webhook validation.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Content and theme sources
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `data/articles.tsx` — article content, listing metadata, ISO dates, and social titles
+- `data/roles.ts` — role examples and guides
+- `data/themes.ts` — all 19 theme cards, gallery copy, colors, and best-for labels
+- `lib/theme-renderer.ts` — the single renderer used by preview and PDF
+- `app/sitemap.ts` — sitemap generated from the shared content sources
 
-## Deploy on Vercel
+Edit those sources rather than duplicating counts or metadata across pages.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Security configuration
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` in production. Without them, only per-instance in-memory limiting is available. AI/PDF routes also enforce same-origin browser requests and daily quotas.
+
+`RESEND_WEBHOOK_SECRET` is required for `/api/events`; signatures are verified against the raw request body. `/api/indexnow` requires `INDEXNOW_ADMIN_SECRET` in production.
+
+## IndexNow
+
+After deploying, run `npm run indexnow` with `INDEXNOW_KEY` set. The script submits the current canonical sitemap URLs directly to IndexNow.
+
+## Deployment
+
+The site deploys to Vercel. Keep the production environment variables in sync with `.env.example`, run all quality gates, push to `main`, then verify `https://www.rawcv.com/sitemap.xml`, one blog article, one role example, the builder at mobile width, and a real PDF export.

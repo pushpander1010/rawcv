@@ -3,8 +3,8 @@ import AnalyzeSeoBanner from "@/components/AnalyzeSeoBanner";
 import HowToSchema from "@/components/HowToSchema";
 
 export const metadata: Metadata = {
-  title: "Analyze Resume - ATS Score, AI Suggestions & JD Match | rawcv",
-  description: "Get instant ATS compatibility scores, AI-powered improvement suggestions, and job description relevance analysis. Optimize your resume for applicant tracking systems.",
+  title: "Resume Analyzer - ATS Score & Job Match",
+  description: "Get an ATS score, targeted AI suggestions, and job-description matching. Find missing keywords and improve your resume with clear, actionable fixes.",
   alternates: { canonical: "https://www.rawcv.com/analyze" },
 };
 

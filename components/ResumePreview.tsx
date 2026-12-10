@@ -41,6 +41,7 @@ export default function ResumePreview({
   const [scrollPct, setScrollPct] = useState(0);
   const [needsScroll, setNeedsScroll] = useState(false);
   const [pageCount, setPageCount] = useState(1);
+  const [lastPageFill, setLastPageFill] = useState<number | null>(null);
   const [fitScale, setFitScale] = useState(0.8);
   const [fitting, setFitting] = useState(false);
   const [fitFailed, setFitFailed] = useState(false);
@@ -97,22 +98,16 @@ export default function ResumePreview({
     if (!el) return;
     const update = () => {
       const h = el.scrollHeight || el.offsetHeight || 0;
-      setPageCount(Math.max(1, Math.ceil((h - 1) / A4_HEIGHT_PX)));
+      const count = Math.max(1, Math.ceil((h - 1) / A4_HEIGHT_PX));
+      const usedOnLastPage = Math.max(0, h - (count - 1) * A4_HEIGHT_PX);
+      setPageCount(count);
+      setLastPageFill(h > 0 ? Math.max(0, Math.min(100, Math.round((usedOnLastPage / A4_HEIGHT_PX) * 100))) : null);
     };
     update();
     const ro = new ResizeObserver(update);
     ro.observe(el);
     return () => ro.disconnect();
   }, [resume, theme, typo.font, typo.fontSizePt, typo.lineHeight, typo.density, a4, bare]);
-
-  // How full the last page is — drives the "page fit" meter.
-  const lastPageFill = useMemo(() => {
-    const el = measureRef.current;
-    const h = el?.scrollHeight ?? 0;
-    if (h <= 0) return null;
-    const usedOnLastPage = h - (pageCount - 1) * A4_HEIGHT_PX;
-    return Math.max(0, Math.min(100, Math.round((usedOnLastPage / A4_HEIGHT_PX) * 100)));
-  }, [pageCount, typo.fontSizePt, typo.lineHeight, typo.density, resume, theme]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function patchTypo(patch: Partial<ResumeTypography>) {
     ctxSetState((prev) => ({
@@ -274,7 +269,7 @@ export default function ResumePreview({
             {/* Invisible measurer at true A4 width — drives the page count */}
             <div
               aria-hidden="true"
-              style={{ position: "absolute", visibility: "hidden", pointerEvents: "none", width: A4_WIDTH_PX }}
+              style={{ position: "fixed", left: "-10000px", top: "0", visibility: "hidden", pointerEvents: "none", width: A4_WIDTH_PX }}
             >
               <div ref={measureRef} style={{ width: A4_WIDTH_PX }}>
                 <div className={densityClass} style={typoStyle} dangerouslySetInnerHTML={{ __html: html }} />

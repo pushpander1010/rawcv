@@ -6,9 +6,9 @@ import FreeBuildClient from "./FreeBuildClient";
 import HowToSchema from "@/components/HowToSchema";
 
 export const metadata: Metadata = {
-  title: "Free Resume Builder - Create & Download | rawcv",
+  title: "Free Resume Builder - Create & Download",
   description:
-    "Build a polished, ATS-safe resume for free. No login required. 18 professional themes, live A4 preview, and instant PDF, Word, or text download. No watermark.",
+    "Build an ATS-friendly resume free with 19 professional themes, live A4 previews, and PDF, Word, or text downloads. No login or watermark.",
   alternates: { canonical: "https://www.rawcv.com/build" },
   keywords: [
     "free resume builder",
@@ -19,9 +19,9 @@ export const metadata: Metadata = {
     "resume download",
   ],
   openGraph: {
-    title: "Free Resume Builder - Create & Download | rawcv",
+    title: "Free Resume Builder - Create & Download",
     description:
-      "Build a polished, ATS-safe resume for free. No login required. 18 professional themes and instant PDF download.",
+      "Build a polished, ATS-friendly resume for free. No login required. 19 professional themes and instant PDF download.",
     type: "website",
     url: "https://www.rawcv.com/build",
   },
@@ -35,7 +35,7 @@ export default function BuildPage() {
         description="Create a professional resume in four steps."
         steps={[
           { name: "Fill in your details", text: "Add your contact info, summary, experience, education, and skills." },
-          { name: "Choose a theme", text: "Pick from 18 ATS-friendly resume designs." },
+          { name: "Choose a theme", text: "Pick from 19 ATS-friendly resume designs." },
           { name: "Preview live", text: "See your resume update in real time on a true A4 page." },
           { name: "Download", text: "Download a polished PDF, Word file, or plain text version — free, without a watermark." },
         ]}
@@ -50,10 +50,10 @@ export default function BuildPage() {
           <div className="flex flex-col gap-2 sm:gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h1 className="text-[21px] sm:text-[32px] font-bold tracking-[-0.02em] text-slate-900 dark:text-white leading-[1.1]">
-                Build a resume that gets read.
+                Free ATS-friendly resume builder
               </h1>
               <p className="hidden sm:block mt-2 text-[14px] leading-relaxed text-slate-500 dark:text-slate-400 max-w-xl">
-                Write on the left, watch the page on the right. Every design is single-pass ATS-safe
+                Write on the left, watch the page on the right. Every design is single-pass ATS-friendly
                 and exports as clean, selectable text.
               </p>
             </div>
@@ -102,17 +102,16 @@ export default function BuildPage() {
               Why build here
             </p>
             <h2 className="text-[24px] sm:text-[28px] font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
-              Free, ATS-safe, and finished in minutes
+              Free, ATS-friendly, and finished in minutes
             </h2>
             <p className="mt-3 text-[14.5px] leading-relaxed text-slate-500 dark:text-slate-400">
-              Most free builders hide the download or inject watermarks. Rawcv keeps the PDF clean and
-              every theme engineered for parsers — no tables, no text boxes, no images in the text layer.
+              Rawcv keeps the PDF clean and designs each theme for readable text extraction — no text boxes or image-based resume content.
             </p>
           </div>
 
           <div className="mt-8 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200 dark:divide-slate-800 border-y border-slate-200 dark:border-slate-800">
             {[
-              { k: "Themes", t: "18 ATS-safe designs", d: "MAANG-dense, Onyx premium, serif, Swiss, editorial, sidebars, EU formats. Switch in one click — content reflows without retyping." },
+              { k: "Themes", t: "19 ATS-friendly designs", d: "MAANG-dense, Onyx premium, serif, Swiss, editorial, sidebars, EU formats. Switch in one click — content reflows without retyping." },
               { k: "Preview", t: "A true A4 page", d: "Type scale, spacing, and page breaks update live on real paper. No export surprises." },
               { k: "Export", t: "PDF, Word & text", d: "Selectable-text PDF plus editable Word and plain text for job portals. Free forever." },
             ].map((f) => (
@@ -128,7 +127,7 @@ export default function BuildPage() {
             <p>
               Searching for a <strong className="text-slate-900 dark:text-white font-semibold">free resume builder online</strong> or a{" "}
               <strong className="text-slate-900 dark:text-white font-semibold">resume maker without signup</strong> usually means tradeoffs.
-              Rawcv removes them: no account, no watermark, and every theme is validated against Workday, Greenhouse, Lever, and Taleo parsers.
+              Rawcv removes them: no account or watermark. Every theme exports selectable text so you can verify the document before applying.
             </p>
             <p>
               Pick <em>Classic</em> or <em>Minimal</em> for maximum ATS safety, <em>Atlas</em> or <em>Editorial</em> for a modern edge,
@@ -142,7 +141,7 @@ export default function BuildPage() {
             <div className="divide-y divide-slate-200 dark:divide-slate-800 border-y border-slate-200 dark:border-slate-800">
               {[
                 { q: "Is it really free with no watermark?", a: "Yes. All themes, preview, and PDF export are free and watermark-free. No login, no card." },
-                { q: "Will my resume pass ATS?", a: "Themes avoid tables, text boxes, and images, and exports use selectable text with normalised dates — tested against major ATS." },
+                { q: "Will my resume pass ATS?", a: "Exports use selectable text, clear headings, and normalised dates. ATS behaviour varies, so inspect the exported text; our checker provides guidance, not a guarantee." },
                 { q: "Can I import my PDF or DOCX?", a: "Upload at /analyze — we parse it into editable sections, then you can switch themes in the builder." },
                 { q: "Can I change the font and spacing?", a: "Yes. Open “Text” above the preview to change the typeface, body size, and line spacing. The A4 page and PDF update together." },
                 { q: "Can I download in Word or TXT?", a: "Yes. Open “Export” for PDF, Word (.docx), plain text, and browser print." },
@@ -160,7 +159,7 @@ export default function BuildPage() {
 
       <Script id="build-faq" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [
         { "@type": "Question", name: "Is it really free with no watermark?", acceptedAnswer: { "@type": "Answer", text: "Yes. All themes, preview, and PDF export are free and watermark-free. No login, no card." } },
-        { "@type": "Question", name: "Will my resume pass ATS?", acceptedAnswer: { "@type": "Answer", text: "Themes avoid tables, text boxes, and images, and exports use selectable text with normalised dates — tested against major ATS." } },
+        { "@type": "Question", name: "Will my resume pass ATS?", acceptedAnswer: { "@type": "Answer", text: "Exports use selectable text, clear headings, and normalised dates. ATS behaviour varies, so inspect the exported text; our checker provides guidance, not a guarantee." } },
         { "@type": "Question", name: "Can I import my PDF or DOCX?", acceptedAnswer: { "@type": "Answer", text: "Upload at /analyze — we parse it into editable sections, then you can switch themes in the builder." } },
         { "@type": "Question", name: "Can I change the font and spacing?", acceptedAnswer: { "@type": "Answer", text: "Yes. Open Text above the preview to change the typeface, body size, and line spacing. The A4 page and PDF update together." } },
         { "@type": "Question", name: "Can I download in Word or TXT?", acceptedAnswer: { "@type": "Answer", text: "Yes. Open Export for PDF, Word (.docx), plain text, and browser print." } },

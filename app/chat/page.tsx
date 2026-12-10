@@ -1,16 +1,23 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useResume } from "@/context/ResumeContext";
 import ChatBot from "@/components/ChatBot";
 import ResumePreview from "@/components/ResumePreview";
-import PreviewQuickEdit, { QuickEditJumpBar } from "@/components/PreviewQuickEdit";
-import ThemePicker from "@/components/ThemePicker";
-import TypographyControls from "@/components/TypographyControls";
 import ResizablePanels from "@/components/ResizablePanels";
 import UndoButton from "@/components/UndoButton";
 import ResetButton from "@/components/ResetButton";
+
+function PanelLoading() {
+  return <div className="p-4 text-center text-xs text-slate-500 dark:text-slate-400">Loading…</div>;
+}
+
+const PreviewQuickEdit = dynamic(() => import("@/components/PreviewQuickEdit"), { loading: PanelLoading });
+const QuickEditJumpBar = dynamic(() => import("@/components/PreviewQuickEdit").then((mod) => mod.QuickEditJumpBar), { loading: PanelLoading });
+const ThemePicker = dynamic(() => import("@/components/ThemePicker"), { loading: PanelLoading });
+const TypographyControls = dynamic(() => import("@/components/TypographyControls"), { loading: PanelLoading });
 
 function ScrollToChatButton({ targetRef }: { targetRef: React.RefObject<HTMLElement | null> }) {
   const [dir, setDir] = useState<"up" | "down" | null>(null);
@@ -85,8 +92,8 @@ export default function ChatPage() {
 
     if (modeLocked.current) return;
     modeLocked.current = true;
-    setMode(state.parsed ? "customize" : "build");
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    const timer = window.setTimeout(() => setMode(state.parsed ? "customize" : "build"), 0);
+    return () => window.clearTimeout(timer);
   }, [isHydrated, state.parsed, state.chatResetSignal]);
 
   const [showThemePicker, setShowThemePicker] = useState(false);
@@ -98,7 +105,8 @@ export default function ChatPage() {
   useEffect(() => {
     if (state.parsed !== prevParsedRef.current) {
       prevParsedRef.current = state.parsed;
-      setPreviewUpdated(true);
+      const timer = window.setTimeout(() => setPreviewUpdated(true), 0);
+      return () => window.clearTimeout(timer);
     }
   }, [state.parsed]);
 
@@ -145,9 +153,9 @@ export default function ChatPage() {
             </svg>
           </button>
           <div>
-            <h1 className="text-base font-bold text-slate-900 dark:text-white">
+            <p className="text-base font-bold text-slate-900 dark:text-white">
               {mode === "build" ? "Build Resume" : "Customize Resume"}
-            </h1>
+            </p>
           </div>
         </div>
 
@@ -200,7 +208,7 @@ export default function ChatPage() {
                 <TypographyControls />
                 <details className="border-t border-slate-100 dark:border-slate-800 pt-3">
                   <summary className="cursor-pointer list-none text-xs font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-300">
-                    Change theme · 18 designs
+                    Change theme · 19 designs
                   </summary>
                   <div className="pt-3">
                     <ThemePicker />

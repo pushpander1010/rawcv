@@ -4,12 +4,12 @@ import Breadcrumb from "@/components/Breadcrumb";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Resume Formats by Country — Global CV Guide | rawcv",
+  title: "Resume Formats by Country — Global CV Guide",
   description:
-    "Compare resume formats for every major hiring market: US, EU/Europass, Canada, India, UK, Australia, Germany, Japan, and more. Section order, photo rules, length, and cultural conventions explained.",
+    "Compare US, EU, Canada, India, UK, Australia, Germany, and Japan resume formats, including section order, photo rules, and local conventions.",
   alternates: { canonical: "https://www.rawcv.com/resume-formats" },
   openGraph: {
-    title: "Resume Formats by Country — Global CV Guide | rawcv",
+    title: "Resume Formats by Country — Global CV Guide",
     description: "The complete guide to resume formats worldwide. Compare section order, photo requirements, length limits, and cultural conventions for 10+ countries.",
     url: "https://www.rawcv.com/resume-formats",
     type: "article",

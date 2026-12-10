@@ -16,19 +16,19 @@ export async function generatePdf(
   html: string,
   typography?: ResumeTypography
 ): Promise<Buffer> {
-  const isProduction = process.env.NODE_ENV === "production";
+  const useServerlessChromium = process.env.NODE_ENV === "production" && process.platform === "linux";
   let browser: any;
 
-  if (isProduction) {
+  if (useServerlessChromium) {
     const chromium = await import("@sparticuz/chromium-min");
     const puppeteer = await import("puppeteer-core");
-    const executablePath = await chromium.default.executablePath(
-      "https://github.com/Sparticuz/chromium/releases/download/v131.0.1/chromium-v131.0.1-pack.tar"
-    );
+    const packUrl = process.env.CHROMIUM_PACK_URL ||
+      "https://github.com/Sparticuz/chromium/releases/download/v158.0.1/chromium-v158.0.1-pack.x64.tar";
+    const executablePath = await chromium.default.executablePath(packUrl);
     browser = await puppeteer.default.launch({
-      args: chromium.default.args,
+      args: await puppeteer.default.defaultArgs({ args: chromium.default.args, headless: "shell" }),
       executablePath,
-      headless: true,
+      headless: "shell",
     });
   } else {
     const puppeteer = await import("puppeteer");

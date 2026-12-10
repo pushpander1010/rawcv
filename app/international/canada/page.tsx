@@ -5,12 +5,12 @@ import CountryChecker from "@/components/CountryChecker";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Canada Resume Format — Complete Guide & Template | rawcv",
+  title: "Canada Resume Format — Complete Guide & Template",
   description:
     "Learn the Canadian resume format: no photo, no personal details, 1-2 pages, quantified achievements, and bilingual skills. Free AI conversion tool included.",
   alternates: { canonical: "https://www.rawcv.com/international/canada" },
   openGraph: {
-    title: "Canada Resume Format — Complete Guide | rawcv",
+    title: "Canada Resume Format — Complete Guide",
     description:
       "Everything you need to write a Canadian resume: anti-discrimination rules, achievement focus, bilingual skills, and ATS-friendly formatting.",
     url: "https://www.rawcv.com/international/canada",

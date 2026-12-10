@@ -124,26 +124,30 @@ export default function CoverLetterPage() {
 
   // Sync from state.coverLetters
   useEffect(() => {
-    setSavedLetters(state.coverLetters ?? []);
+    const timer = window.setTimeout(() => setSavedLetters(state.coverLetters ?? []), 0);
+    return () => window.clearTimeout(timer);
   }, [state.coverLetters]);
 
   // Reset form when format changes (unless we loaded a saved letter)
   useEffect(() => {
-    if (!editingLetterId) {
+    if (editingLetterId) return;
+    const timer = window.setTimeout(() => {
       const d = defaultLetter(format);
       setOpening(d.opening);
       setBodyParagraphs([""]);
       setClosing(d.closing);
       setSignature(state.parsed?.contact?.name ?? "");
-    }
+    }, 0);
+    return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [format]);
 
   // Pre-fill signature from resume name
   useEffect(() => {
-    if (state.parsed?.contact?.name && !signature) {
-      setSignature(state.parsed.contact.name);
-    }
+    const name = state.parsed?.contact?.name;
+    if (!name || signature) return;
+    const timer = window.setTimeout(() => setSignature(name), 0);
+    return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.parsed?.contact?.name]);
 

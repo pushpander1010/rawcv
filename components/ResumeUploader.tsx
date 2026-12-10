@@ -27,6 +27,7 @@ export default function ResumeUploader({ redirectTo = "/analyze" }: ResumeUpload
   const [dragging, setDragging] = useState(false);
   const [loading, setLoading] = useState(false);
   const [pendingFile, setPendingFile] = useState<File | null>(null);
+  const [recoveryRaw, setRecoveryRaw] = useState("");
 
   const hasResume = !!state.parsed;
 
@@ -42,28 +43,11 @@ export default function ResumeUploader({ redirectTo = "/analyze" }: ResumeUpload
     return null;
   }
 
-  const handleFile = useCallback(
-    async (file: File) => {
-      const error = validateFile(file);
-      if (error) {
-        showToast(error, "error");
-        return;
-      }
-
-      if (hasResume) {
-        setPendingFile(file);
-        return;
-      }
-
-      await parseAndLoad(file);
-    },
-    [hasResume]
-  );
-
   const parseAndLoad = useCallback(
     async (file: File) => {
       setLoading(true);
       setPendingFile(null);
+      setRecoveryRaw("");
       try {
         const form = new FormData();
         form.append("file", file);
@@ -72,7 +56,13 @@ export default function ResumeUploader({ redirectTo = "/analyze" }: ResumeUpload
         const data = await res.json();
 
         if (!res.ok || data.error) {
-          showToast(data.message ?? "Failed to parse resume. Please try again.", "error");
+          if (typeof data.raw === "string" && data.raw.length > 0) {
+            setRecoveryRaw(data.raw);
+            setState((prev) => ({ ...prev, raw: data.raw }));
+            showToast("AI could not structure the resume. Your extracted text is safe — open chat to continue.", "error");
+          } else {
+            showToast(data.message ?? "Failed to parse resume. Please try again.", "error");
+          }
           return;
         }
 
@@ -98,6 +88,27 @@ export default function ResumeUploader({ redirectTo = "/analyze" }: ResumeUpload
     },
     [setState, pushUndo, router, showToast, redirectTo]
   );
+
+  const handleFile = useCallback(
+    async (file: File) => {
+      const error = validateFile(file);
+      if (error) {
+        showToast(error, "error");
+        return;
+      }
+      if (hasResume) {
+        setPendingFile(file);
+        return;
+      }
+      await parseAndLoad(file);
+    },
+    [hasResume, parseAndLoad, showToast]
+  );
+
+  function recoverInChat() {
+    setState((prev) => ({ ...prev, raw: recoveryRaw, chatMessages: [] }));
+    router.push("/chat");
+  }
 
   const onDragOver = (e: React.DragEvent) => {
     e.preventDefault();
@@ -127,7 +138,12 @@ export default function ResumeUploader({ redirectTo = "/analyze" }: ResumeUpload
       onDragLeave={onDragLeave}
       onDrop={onDrop}
       onClick={() => !loading && inputRef.current?.click()}
-      onKeyDown={(e) => e.key === "Enter" && !loading && inputRef.current?.click()}
+      onKeyDown={(e) => {
+        if ((e.key === "Enter" || e.key === " ") && !loading) {
+          e.preventDefault();
+          inputRef.current?.click();
+        }
+      }}
       className={`
         relative flex flex-col items-center justify-center gap-4
         border-2 border-dashed rounded-3xl p-12 cursor-pointer
@@ -192,6 +208,13 @@ export default function ResumeUploader({ redirectTo = "/analyze" }: ResumeUpload
         </>
       )}
     </div>
+
+    {recoveryRaw && !loading && (
+      <div className="mt-3 rounded-lg border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/20 p-3 text-center">
+        <p className="text-xs text-amber-800 dark:text-amber-200">The file text was extracted, but AI structuring failed. Continue with the text prefilled in chat.</p>
+        <button type="button" onClick={recoverInChat} className="mt-2 min-h-10 rounded-lg bg-slate-900 dark:bg-white px-4 py-2 text-xs font-semibold text-white dark:text-slate-900">Continue in chat</button>
+      </div>
+    )}
 
     {pendingFile && (
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">

@@ -282,6 +282,7 @@ export default function PhotoUpload({ onPhotoChange }: Props) {
       {preview && !showCropModal && (
         <div className="flex items-center gap-4">
           <div className="relative group">
+            {/* eslint-disable-next-line @next/next/no-img-element -- local object/data URL used by the photo editor */}
             <img
               src={preview}
               alt="Profile photo"
@@ -380,6 +381,7 @@ export default function PhotoUpload({ onPhotoChange }: Props) {
                 onClick={handleCropClick}
               >
                 {/* The actual image — no transform, just natural layout */}
+                {/* eslint-disable-next-line @next/next/no-img-element -- natural-size source for crop math and canvas export */}
                 <img
                   src={originalImage}
                   alt="Original"

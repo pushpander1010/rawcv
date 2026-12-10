@@ -1,6 +1,8 @@
 "use client";
 
+import Script from "next/script";
 import { useEffect, useRef } from "react";
+import { notifyAdPresent, useAdConsent } from "@/components/AdConsent";
 
 interface AdBannerProps {
   slot: string;
@@ -10,38 +12,34 @@ interface AdBannerProps {
   style?: React.CSSProperties;
 }
 
-/**
- * Google AdSense ad banner component.
- * Usage: <AdBanner slot="1234567890" format="auto" />
- *
- * The AdSense script is loaded globally in layout.tsx.
- * Replace `slot` values with your actual AdSense ad unit IDs.
- */
-export default function AdBanner({
-  slot,
-  format = "auto",
-  responsive = true,
-  className = "",
-  style,
-}: AdBannerProps) {
-  const adRef = useRef<HTMLModElement>(null);
+export default function AdBanner({ slot, format = "auto", responsive = true, className = "", style }: AdBannerProps) {
   const pushed = useRef(false);
+  const { ready, choice } = useAdConsent();
+  const enabled = ready && choice === "accepted";
 
   useEffect(() => {
-    if (pushed.current) return;
-    try {
-      (window as any).adsbygoogle = (window as any).adsbygoogle || [];
-      (window as any).adsbygoogle.push({});
-      pushed.current = true;
-    } catch (e) {
-      console.error("AdSense error:", e);
-    }
+    notifyAdPresent();
   }, []);
+
+  useEffect(() => {
+    if (!enabled || pushed.current) return;
+    const adWindow = window as Window & { adsbygoogle?: unknown[] };
+    adWindow.adsbygoogle = adWindow.adsbygoogle || [];
+    adWindow.adsbygoogle.push({});
+    pushed.current = true;
+  }, [enabled]);
+
+  if (!enabled) return null;
 
   return (
     <div className={`ad-container my-4 ${className}`} style={style}>
+      <Script
+        id="rawcv-adsense"
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6216304334889617"
+        crossOrigin="anonymous"
+        strategy="afterInteractive"
+      />
       <ins
-        ref={adRef}
         className="adsbygoogle"
         style={{ display: "block", ...style }}
         data-ad-client="ca-pub-6216304334889617"

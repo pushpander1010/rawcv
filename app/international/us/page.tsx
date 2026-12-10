@@ -5,12 +5,12 @@ import CountryChecker from "@/components/CountryChecker";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "US Resume Format — Complete Guide & Template | rawcv",
+  title: "US Resume Format — Complete Guide & Template",
   description:
-    "Learn the American resume format: 1-page preferred, no photo, achievement-first bullets, strong action verbs, and ATS-optimized structure. Free AI conversion tool included.",
+    "Learn the US resume format: concise pages, no photo, achievement-focused bullets, strong action verbs, and ATS-friendly structure. Convert free with AI.",
   alternates: { canonical: "https://www.rawcv.com/international/us" },
   openGraph: {
-    title: "US Resume Format — Complete Guide | rawcv",
+    title: "US Resume Format — Complete Guide",
     description:
       "Everything you need to write a US resume: 1-page format, achievement focus, action verbs, ATS optimization, and what NOT to include.",
     url: "https://www.rawcv.com/international/us",

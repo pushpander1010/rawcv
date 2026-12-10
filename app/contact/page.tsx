@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
+import Icon from "@/components/Icon";
 import Breadcrumb from "@/components/Breadcrumb";
 import { useState } from "react";
 
@@ -49,7 +51,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white pb-20">
+    <main className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white pb-20">
       {/* Hero section */}
       <section className="relative overflow-hidden pt-20 pb-16 px-6 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800">
         <div className="relative max-w-3xl mx-auto text-center">
@@ -58,7 +60,7 @@ export default function ContactPage() {
             Get in Touch
           </h1>
           <p className="text-lg text-slate-500 dark:text-slate-300">
-            Have questions about credits, subscription, or need help building your resume? Our support team is here to assist.
+            Need help with the builder, ATS analysis, downloads, or a technical issue? Our support team is here to assist.
           </p>
         </div>
       </section>
@@ -78,11 +80,11 @@ export default function ContactPage() {
             <div className="space-y-6">
               <div className="flex gap-4">
                 <span className="flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-950/30 text-brand-600 text-lg">
-                  ✉️
+                  <Icon name="chat" size={19} aria-hidden="true" />
                 </span>
                 <div>
                   <h3 className="font-semibold text-sm text-slate-900 dark:text-white">Email Support</h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-300 mt-0.5">For account, billing, or general queries</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-300 mt-0.5">For product, technical, or general queries</p>
                   <a href="mailto:support@rawcv.com" className="text-sm font-semibold text-brand-600 hover:underline mt-1 block">
                     support@rawcv.com
                   </a>
@@ -91,7 +93,7 @@ export default function ContactPage() {
 
               <div className="flex gap-4">
                 <span className="flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-950/30 text-brand-600 text-lg">
-                  🕒
+                  <Icon name="globe" size={19} aria-hidden="true" />
                 </span>
                 <div>
                   <h3 className="font-semibold text-sm text-slate-900 dark:text-white">Operating Hours</h3>
@@ -103,23 +105,23 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="p-6 rounded-2xl bg-gradient-to-br from-brand-50 dark:from-slate-900/50 to-slate-50/50 border border-brand-100 dark:border-brand-800/80 shadow-inner">
+            <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-brand-100 dark:border-brand-800/80 shadow-inner">
               <h3 className="font-bold text-slate-950 dark:text-white mb-2 text-sm flex items-center gap-1.5">
-                <span className="text-sm">💡</span> Quick Tip
+                <Icon name="sparkles" size={16} aria-hidden="true" /> Quick Tip
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-300 leading-relaxed">
-                If you are asking about credit usage or account details, please make sure to send the email from your registered account email address.
+                Include the page URL and the steps that caused the problem. Never email passwords, API keys, or other secrets.
               </p>
             </div>
 
             {/* Illustration Frame */}
-            <div className="relative rounded-2xl overflow-hidden shadow-lg border border-brand-100 dark:border-brand-800 bg-white dark:bg-slate-900 p-1.5 transform hover:scale-[1.02] transition-transform duration-300">
-              <img
-                src="/contact_illustration.jpg"
-                alt="rawcv Help &amp; Support Illustration"
-                className="w-full h-auto rounded-xl object-cover"
-              />
-            </div>
+            <Image
+              src="/contact_illustration.jpg"
+              alt="Customer support illustration"
+              width={1280}
+              height={698}
+              className="w-full h-auto rounded-xl border border-slate-200 dark:border-slate-800"
+            />
           </div>
 
           {/* Form Column */}
@@ -129,7 +131,7 @@ export default function ContactPage() {
 
               {status === "success" ? (
                 <div className="flex flex-col items-center justify-center py-16 text-center gap-4">
-                  <span className="text-5xl">🎉</span>
+                  <Icon name="check" size={36} aria-hidden="true" />
                   <h3 className="text-xl font-bold text-slate-900 dark:text-white">Message Sent!</h3>
                   <p className="text-slate-500 dark:text-slate-300 text-sm max-w-xs">
                     Thanks for reaching out. We&apos;ve sent a confirmation to your email and will reply within 24–48 business hours.
@@ -245,6 +247,6 @@ export default function ContactPage() {
           ← Back to Homepage
         </Link>
       </div>
-    </div>
+    </main>
   );
 }

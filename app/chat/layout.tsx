@@ -3,7 +3,7 @@ import Link from "next/link";
 import HowToSchema from "@/components/HowToSchema";
 
 export const metadata: Metadata = {
-  title: "AI Resume Chat Builder - Build & Customize Your CV | rawcv",
+  title: "AI Resume Chat Builder - Build & Customize Your CV",
   description: "Build your resume from scratch or customize existing sections using conversational AI. Get real-time preview updates as you chat with our intelligent assistant.",
   alternates: { canonical: "https://www.rawcv.com/chat" },
 };
@@ -30,7 +30,7 @@ const faqs = [
   { q: "I have no resume — can chat build one from scratch?", a: "Yes. Describe your background in plain language and the AI generates contact, summary, experience, education, and skills sections one-by-one, asking follow-ups to fill gaps." },
   { q: "Can I edit specific bullets without rebuilding everything?", a: "Absolutely. Say “rephrase my second bullet at Acme to quantify impact” and only that bullet updates — the rest stays intact with live preview." },
   { q: "Does chat remember my previous corrections?", a: "Yes, full context is kept. If you corrected a date or metric earlier, the AI won’t reintroduce the old value." },
-  { q: "Is the chat resume ATS-friendly?", a: "Yes. The chat uses the same ATS-safe templates as the builder — no tables, no images, clean section headers — so your download passes Workday, Greenhouse, Lever, etc." },
+  { q: "Is the chat resume ATS-friendly?", a: "The chat uses the same ATS-friendly templates as the builder, with clean headings and selectable text. ATS behaviour varies by employer, so review the exported text before applying." },
 ];
 
 function BadgeIcon({ name }: { name: string }) {

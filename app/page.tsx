@@ -1,31 +1,30 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Script from "next/script";
 import Icon, { type IconName } from "@/components/Icon";
 import HowToSchema from "@/components/HowToSchema";
 import ThemeShowcase from "@/components/ThemeShowcase";
 
 export const metadata: Metadata = {
-  title: "rawcv — Free AI Resume Builder & ATS Score Checker",
+  title: { absolute: "rawcv — Free AI Resume Builder & ATS Score Checker" },
   description:
-    "Build your resume by chatting with AI — 100% free. See exactly how many pages it takes, keep it to one page, check your ATS score, and download a polished PDF. No signup required.",
+    "Build an ATS-friendly resume with free AI chat, page-fit previews, ATS scoring, and polished PDF downloads. No signup or watermark.",
   alternates: { canonical: "https://www.rawcv.com" },
 };
 
 const features: { icon: IconName; title: string; desc: string }[] = [
   { icon: "chat", title: "Chat builder", desc: "Answer in plain language. No forms, no formatting decisions." },
-  { icon: "score", title: "ATS score", desc: "100+ rule-based checks, a score out of 100, and the exact fixes that matter." },
+  { icon: "score", title: "ATS score", desc: "Rule-based checks, a score out of 100, and the exact fixes that matter." },
   { icon: "document", title: "Page-fit preview", desc: "A true A4 view shows how full your last page is — and fits it to one page on request." },
   { icon: "target", title: "Job match", desc: "Paste a job description and see which keywords and skills are missing." },
   { icon: "sparkles", title: "Bullet rewrite", desc: "Turn weak duties into results-focused achievements, without invented numbers." },
-  { icon: "layers", title: "18 themes", desc: "Every theme is tuned to pack a full career onto a single compact page." },
+  { icon: "layers", title: "19 themes", desc: "Every theme is tuned to pack a full career onto a single compact page." },
 ];
 
 const faqs = [
   { q: "Is rawcv really free?", a: "Yes — 100% free. ATS scoring, JD matching, AI suggestions, cover letters, and PDF downloads are all available without an account or payment." },
   { q: "What file formats are supported?", a: "rawcv accepts PDF, DOCX, and TXT files up to 5 MB." },
-  { q: "How does ATS scoring work?", a: "We run 100+ rule-based checks (missing sections, keyword density, date formatting) combined with AI analysis to give you a score out of 100 with specific issues to fix." },
-  { q: "Will my resume data be stored?", a: "No. Resume data stays in your browser session. We do not permanently store resume content on our servers." },
+  { q: "How does ATS scoring work?", a: "We combine rule-based checks for sections, keywords, dates, and formatting with AI analysis. Your score is editing guidance, not a guarantee from any employer or ATS vendor." },
+  { q: "Will my resume data be stored?", a: "Drafts persist in your browser localStorage so you can continue later. Resume text is processed by our AI and PDF providers when you use those features, but rawcv does not permanently store it on its servers. Use Reset or clear browser storage to remove local drafts." },
   { q: "Can I use rawcv on mobile?", a: "Yes — the builder, chat, analysis, and downloads all work on mobile browsers." },
   { q: "Do I need to create an account?", a: "No. Open the builder or upload a resume and start — no sign-up, no credit card." },
 ];
@@ -39,34 +38,7 @@ const chatDemo: Array<{ from: "user" | "bot"; text: string }> = [
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-950">
-      <Script
-        id="json-ld"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@graph": [
-              {
-                "@type": "WebSite",
-                "@id": "https://www.rawcv.com/#website",
-                url: "https://www.rawcv.com",
-                name: "rawcv",
-                description: "Free AI-powered resume builder with ATS scoring, job matching, and PDF downloads.",
-              },
-              {
-                "@type": "SoftwareApplication",
-                "@id": "https://www.rawcv.com/#app",
-                name: "rawcv",
-                url: "https://www.rawcv.com",
-                applicationCategory: "BusinessApplication",
-                operatingSystem: "Web",
-                offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-              },
-            ],
-          }),
-        }}
-      />
+    <main className="min-h-screen bg-white dark:bg-slate-950">
       <HowToSchema
         name="How to use rawcv"
         description="Build, analyze, and optimize your resume in four steps."
@@ -74,7 +46,7 @@ export default function LandingPage() {
           { name: "Upload your resume", text: "Upload your resume as a PDF, DOCX, or TXT file — no signup required." },
           { name: "Get your ATS score", text: "Get an instant ATS score out of 100 with specific fixes to pass applicant tracking systems." },
           { name: "Match a job description", text: "Paste any job description to see exactly which keywords and skills are missing." },
-          { name: "Download a polished PDF", text: "Apply AI suggestions, choose a theme, and download a polished ATS-safe PDF." },
+          { name: "Download a polished PDF", text: "Apply AI suggestions, choose a theme, and download a polished ATS-friendly PDF." },
         ]}
       />
 
@@ -96,7 +68,7 @@ export default function LandingPage() {
             </h1>
 
             <p className="mt-4 text-[15px] sm:text-[16.5px] text-slate-500 dark:text-slate-400 max-w-xl leading-relaxed">
-              Say what you have done. rawcv writes the bullets, keeps the layout ATS-safe, shows
+              Say what you have done. rawcv writes the bullets, keeps the layout ATS-friendly, shows
               exactly how many pages you are using, and hands you a PDF.
             </p>
 
@@ -116,7 +88,7 @@ export default function LandingPage() {
               </Link>
             </div>
 
-            <p className="mt-4 text-[12px] text-slate-400 dark:text-slate-500">
+            <p className="mt-4 text-[12px] text-slate-500 dark:text-slate-400">
               Already have a resume? Paste the text into the chat and it rebuilds the whole thing.
             </p>
           </div>
@@ -133,7 +105,7 @@ export default function LandingPage() {
                 </span>
               </div>
               <span className="text-[10.5px] font-medium text-emerald-600 dark:text-emerald-400">
-                live preview
+                product preview
               </span>
             </div>
 
@@ -199,7 +171,7 @@ export default function LandingPage() {
               },
             ].map((item) => (
               <div key={item.step} className="border-t-2 border-slate-900 dark:border-white pt-4">
-                <span className="text-[11px] font-bold tracking-[0.16em] text-slate-400 dark:text-slate-500">
+                <span className="text-[11px] font-bold tracking-[0.16em] text-slate-500 dark:text-slate-400">
                   {item.step}
                 </span>
                 <h3 className="mt-2 text-[14.5px] font-semibold text-slate-900 dark:text-white">
@@ -294,6 +266,6 @@ export default function LandingPage() {
           </dl>
         </div>
       </section>
-    </div>
+    </main>
   );
 }
